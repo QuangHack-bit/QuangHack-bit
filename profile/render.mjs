@@ -1422,38 +1422,42 @@ function validateSvg(name, svg) {
   }
 }
 
-function pictureTag(baseName, alt, width) {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${baseName}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${baseName}-light.svg"><img alt="${esc(alt)}" src="./profile/cards/${baseName}-dark.svg" width="${width}"></picture>`;
+function pictureTag(baseName, alt, width, hashes) {
+  const dv = hashes.get(`${baseName}-dark.svg`) || '';
+  const lv = hashes.get(`${baseName}-light.svg`) || '';
+  const dq = dv ? `?v=${dv}` : '';
+  const lq = lv ? `?v=${lv}` : '';
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${baseName}-dark.svg${dq}"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${baseName}-light.svg${lq}"><img alt="${esc(alt)}" src="./profile/cards/${baseName}-dark.svg${dq}" width="${width}"></picture>`;
 }
 
-function buildReadme(config) {
+function buildReadme(config, hashes) {
   const projects = (config.projects || []).slice(0, 4);
   const links = (config.links || []).slice(0, 4);
 
   const lines = [
     `<p align="center">`,
-    `  ${pictureTag('header', `${config.headerName} — ${config.role}`, '100%')}`,
+    `  ${pictureTag('header', `${config.headerName} — ${config.role}`, '100%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('about', `About ${config.username} git commit log`, '100%')}`,
+    `  ${pictureTag('about', `About ${config.username} git commit log`, '100%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('stack', `Tech stack of ${config.username}`, '100%')}`,
+    `  ${pictureTag('stack', `Tech stack of ${config.username}`, '100%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('stats', `GitHub statistics of ${config.username}`, '49%')}`,
-    `  ${pictureTag('languages', `Top programming languages of ${config.username}`, '49%')}`,
+    `  ${pictureTag('stats', `GitHub statistics of ${config.username}`, '49%', hashes)}`,
+    `  ${pictureTag('languages', `Top programming languages of ${config.username}`, '49%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('streak', `GitHub contribution calendar and streak of ${config.username}`, '100%')}`,
+    `  ${pictureTag('streak', `GitHub contribution calendar and streak of ${config.username}`, '100%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('projects-header', `Projects by ${config.username}`, '100%')}`,
+    `  ${pictureTag('projects-header', `Projects by ${config.username}`, '100%', hashes)}`,
     `</p>`,
     ``,
   ];
@@ -1464,7 +1468,7 @@ function buildReadme(config) {
     for (let j = i; j < Math.min(i + 2, projects.length); j++) {
       const p = projects[j];
       lines.push(
-        `  <a href="${esc(p.url)}">${pictureTag(`project-${j + 1}`, `${p.name} — ${p.description}`, '49%')}</a>`
+        `  <a href="${esc(p.url)}">${pictureTag(`project-${j + 1}`, `${p.name} — ${p.description}`, '49%', hashes)}</a>`
       );
     }
     lines.push(`</p>`);
@@ -1476,7 +1480,7 @@ function buildReadme(config) {
     lines.push(`<p align="center">`);
     links.forEach((l, i) => {
       lines.push(
-        `  <a href="${esc(l.url)}">${pictureTag(`link-${i + 1}`, `${l.label} — ${config.username}`, '23%')}</a>`
+        `  <a href="${esc(l.url)}">${pictureTag(`link-${i + 1}`, `${l.label} — ${config.username}`, '23%', hashes)}</a>`
       );
     });
     lines.push(`</p>`);
@@ -1484,7 +1488,7 @@ function buildReadme(config) {
   }
 
   lines.push(`<p align="center">`);
-  lines.push(`  ${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}`);
+  lines.push(`  ${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%', hashes)}`);
   lines.push(`</p>`);
   lines.push(``);
 
@@ -1526,15 +1530,17 @@ async function main() {
   }
 
   let totalBytes = 0;
+  const hashes = new Map();
   for (const [base, mode, fn] of jobs) {
     const fileName = `${base}-${mode}.svg`;
     const svg = await fn();
     validateSvg(fileName, svg);
     await fs.writeFile(path.join(CARDS_DIR, fileName), svg + '\n', 'utf8');
+    hashes.set(fileName, shortHash(svg));
     totalBytes += Buffer.byteLength(svg, 'utf8');
   }
 
-  const readme = buildReadme(config);
+  const readme = buildReadme(config, hashes);
   await fs.writeFile(README_PATH, readme, 'utf8');
 
   console.log(
