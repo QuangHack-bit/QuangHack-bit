@@ -58,7 +58,7 @@ function buildPreviewHtml(config) {
     .btns { display: flex; gap: 8px; }
     button { border: 1px solid #30363d; background: #161b22; color: #e6edf3; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
     body.light button { background: #f6f8fa; color: #1f2328; border-color: #d0d7de; }
-    button.active { border-color: #E1141A; color: #FF5A5E; }
+    button.active { border-color: #1967D2; color: #66C2FF; }
     .wrap { display: flex; flex-direction: column; gap: 32px; align-items: center; }
     .gh-readme { width: 100%; max-width: 896px; border-radius: 8px; padding: 24px; border: 1px solid #30363d; }
     .gh-dark { background: #0d1117; border-color: #30363d; }

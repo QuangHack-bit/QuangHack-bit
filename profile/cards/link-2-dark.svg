@@ -13,9 +13,9 @@
       .btn { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="295" height="69" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="295" height="69" rx="16" fill="#090E18" stroke="#1B2A42" stroke-width="1"/>
   <g class="btn" style="animation-delay:0.24s">
-    <svg x="85.1" y="24" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#FF5A5E" stroke-width="1.9"/><path d="M2.8 12H21.2M12 2.8C14.7 5.4 16 8.6 16 12C16 15.4 14.7 18.6 12 21.2C9.3 18.6 8 15.4 8 12C8 8.6 9.3 5.4 12 2.8Z" fill="none" stroke="#FF5A5E" stroke-width="1.7"/></svg>
-    <text x="119.1" y="41" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#FBF3EC">Portfolio</text>
+    <svg x="85.1" y="24" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#66C2FF" stroke-width="1.9"/><path d="M2.8 12H21.2M12 2.8C14.7 5.4 16 8.6 16 12C16 15.4 14.7 18.6 12 21.2C9.3 18.6 8 15.4 8 12C8 8.6 9.3 5.4 12 2.8Z" fill="none" stroke="#66C2FF" stroke-width="1.7"/></svg>
+    <text x="119.1" y="41" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#EEF6FF">Portfolio</text>
   </g>
 </svg>

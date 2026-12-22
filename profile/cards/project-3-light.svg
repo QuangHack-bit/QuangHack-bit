@@ -22,30 +22,30 @@
       .body, .pip { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="629" height="191" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="629" height="191" rx="16" fill="#F2F7FD" stroke="#D2E2F5" stroke-width="1"/>
   <g class="body" style="animation-delay:0.38s">
-    <rect x="28" y="28" width="11" height="11" rx="2.5" fill="#E1141A"/>
-    <text x="48" y="39" font-family="'JetBrains Mono',monospace" font-size="18" font-weight="700" fill="#1E0B0C">amr_ros2_jazzy_ver_1-</text>
-    <text x="28" y="74" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="#7A5E5A">ROS 2 Jazzy autonomous mobile robot stack with URDF</text>
-    <text x="28" y="96" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="#7A5E5A">description and costmap converter.</text>
+    <rect x="28" y="28" width="11" height="11" rx="2.5" fill="#1967D2"/>
+    <text x="48" y="39" font-family="'JetBrains Mono',monospace" font-size="18" font-weight="700" fill="#0B1A30">amr_ros2_jazzy_ver_1-</text>
+    <text x="28" y="74" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="#4E6788">ROS 2 Jazzy autonomous mobile robot stack with URDF</text>
+    <text x="28" y="96" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="#4E6788">description and costmap converter.</text>
     <g>
-        <rect x="28" y="124" width="112.2" height="24" rx="5" fill="#F4E7DF" stroke="#EAD3CC" stroke-width="1"/>
-        <text x="84.1" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#7A5E5A">ROS 2 Jazzy</text>
+        <rect x="28" y="124" width="112.2" height="24" rx="5" fill="#E6F0FB" stroke="#D2E2F5" stroke-width="1"/>
+        <text x="84.1" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#4E6788">ROS 2 Jazzy</text>
       </g>
     <g>
-        <rect x="150.2" y="124" width="54.8" height="24" rx="5" fill="#F4E7DF" stroke="#EAD3CC" stroke-width="1"/>
-        <text x="177.6" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#7A5E5A">Nav2</text>
+        <rect x="150.2" y="124" width="54.8" height="24" rx="5" fill="#E6F0FB" stroke="#D2E2F5" stroke-width="1"/>
+        <text x="177.6" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#4E6788">Nav2</text>
       </g>
     <g>
-        <rect x="215" y="124" width="54.0" height="24" rx="5" fill="#F4E7DF" stroke="#EAD3CC" stroke-width="1"/>
-        <text x="242.0" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#7A5E5A">C++</text>
+        <rect x="215" y="124" width="54.0" height="24" rx="5" fill="#E6F0FB" stroke="#D2E2F5" stroke-width="1"/>
+        <text x="242.0" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#4E6788">C++</text>
       </g>
     <circle cx="33" cy="168" r="4.5" fill="#f34b7d"/>
-    <text x="46" y="172" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="#7A5E5A">C++</text>
-    <path d="M593 171L601 163M601 163H595M601 163V169" fill="none" stroke="#7A5E5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="46" y="172" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="#4E6788">C++</text>
+    <path d="M593 171L601 163M601 163H595M601 163V169" fill="none" stroke="#4E6788" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <rect class="pip" x="554" y="27" width="8" height="8" rx="2" fill="#F7C6BF" style="animation-delay:0.40s"/>
-  <rect class="pip" x="566" y="27" width="8" height="8" rx="2" fill="#F08A80" style="animation-delay:0.46s"/>
-  <rect class="pip" x="578" y="27" width="8" height="8" rx="2" fill="#E1141A" style="animation-delay:0.52s"/>
-  <rect class="pip" x="590" y="27" width="8" height="8" rx="2" fill="#9A0B10" style="animation-delay:0.58s"/>
+  <rect class="pip" x="554" y="27" width="8" height="8" rx="2" fill="#B3D4FC" style="animation-delay:0.40s"/>
+  <rect class="pip" x="566" y="27" width="8" height="8" rx="2" fill="#6BA8FA" style="animation-delay:0.46s"/>
+  <rect class="pip" x="578" y="27" width="8" height="8" rx="2" fill="#1967D2" style="animation-delay:0.52s"/>
+  <rect class="pip" x="590" y="27" width="8" height="8" rx="2" fill="#0D3F8C" style="animation-delay:0.58s"/>
 </svg>

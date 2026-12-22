@@ -13,9 +13,9 @@
       .btn { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="295" height="69" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="295" height="69" rx="16" fill="#090E18" stroke="#1B2A42" stroke-width="1"/>
   <g class="btn" style="animation-delay:0.52s">
-    <svg x="105.5" y="24" width="22" height="22" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="#FF5A5E" stroke-width="1.9"/><path d="M3.5 6.5L12 13L20.5 6.5" fill="none" stroke="#FF5A5E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <text x="139.5" y="41" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#FBF3EC">Email</text>
+    <svg x="105.5" y="24" width="22" height="22" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="#66C2FF" stroke-width="1.9"/><path d="M3.5 6.5L12 13L20.5 6.5" fill="none" stroke="#66C2FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <text x="139.5" y="41" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#EEF6FF">Email</text>
   </g>
 </svg>

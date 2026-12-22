@@ -533,7 +533,7 @@ async function renderHeader(config, mode, mosaic, embedFontCss) {
   const rand = mulberry32(90210);
   const nameRects = [];
   const letterFill = mode === 'dark' ? pal.squares[4] : pal.squares[3];
-  const sweepFill = mode === 'dark' ? '#FFD6D7' : '#FF767A';
+  const sweepFill = pal.sweep || (mode === 'dark' ? '#D6EEFF' : '#66C2FF');
 
   for (let r = 0; r < totalRows; r++) {
     for (let c = 0; c < totalCols; c++) {
@@ -939,9 +939,10 @@ async function renderLanguages(config, data, mode, embedFontCss) {
   }
 
   const slotColors =
-    mode === 'dark'
-      ? ['#FF5A5E', '#E1141A', '#B51218', '#861015', '#5A1318', '#3E2527']
-      : ['#9A0B10', '#E1141A', '#E8534E', '#F08A80', '#F7C6BF', '#DCC6C0'];
+    pal.languages ||
+    (mode === 'dark'
+      ? ['#66C2FF', '#2F8BFF', '#1967D2', '#154E96', '#133663', '#26374D']
+      : ['#0D3F8C', '#1967D2', '#3B86EB', '#6BA8FA', '#A7CCFC', '#CBD9EA']);
 
   const cellColors = [];
   grouped.forEach((g, gi) => {
@@ -1033,7 +1034,7 @@ async function renderStreak(config, data, mode, embedFontCss) {
   const sq = 13.5;
   const pitch = 16.6;
   const longestIndex = new Map((cal.streaks?.longest?.dates || []).map((d, i) => [d, i]));
-  const outlineColor = mode === 'dark' ? '#FBF3EC' : '#1E0B0C';
+  const outlineColor = mode === 'dark' ? pal.text : pal.text;
 
   // Month labels above week columns
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

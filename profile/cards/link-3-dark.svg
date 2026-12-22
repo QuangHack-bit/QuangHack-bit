@@ -13,9 +13,9 @@
       .btn { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="295" height="69" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="295" height="69" rx="16" fill="#090E18" stroke="#1B2A42" stroke-width="1"/>
   <g class="btn" style="animation-delay:0.38s">
-    <svg x="105.5" y="24" width="22" height="22" viewBox="0 0 24 24"><path d="M4.5 3.5H17.5C18.6 3.5 19.5 4.4 19.5 5.5V18.5C19.5 19.6 18.6 20.5 17.5 20.5H6.5C5.4 20.5 4.5 19.6 4.5 18.5V3.5Z" fill="none" stroke="#FF5A5E" stroke-width="1.9"/><path d="M4.5 16.5H19.5M9 7.5H15M9 11.5H13.5" fill="none" stroke="#FF5A5E" stroke-width="1.9" stroke-linecap="round"/></svg>
-    <text x="139.5" y="41" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#FBF3EC">Repos</text>
+    <svg x="105.5" y="24" width="22" height="22" viewBox="0 0 24 24"><path d="M4.5 3.5H17.5C18.6 3.5 19.5 4.4 19.5 5.5V18.5C19.5 19.6 18.6 20.5 17.5 20.5H6.5C5.4 20.5 4.5 19.6 4.5 18.5V3.5Z" fill="none" stroke="#66C2FF" stroke-width="1.9"/><path d="M4.5 16.5H19.5M9 7.5H15M9 11.5H13.5" fill="none" stroke="#66C2FF" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <text x="139.5" y="41" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#EEF6FF">Repos</text>
   </g>
 </svg>

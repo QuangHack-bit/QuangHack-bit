@@ -110,6 +110,7 @@ async function main() {
         contributionsCollection {
           contributionYears
           totalCommitContributions
+          restrictedContributionsCount
           totalPullRequestContributions
           totalIssueContributions
           contributionCalendar {
@@ -131,15 +132,26 @@ async function main() {
   const user = coreData.user;
   if (!user) throw new Error(`GitHub user "${login}" not found`);
 
-  // 2. All-time commit contributions across all contribution years
+  // 2. All-time commit contributions across all contribution years (including restricted/private if public on profile)
   const years = user.contributionsCollection.contributionYears || [];
-  let totalCommits = user.contributionsCollection.totalCommitContributions || 0;
+  let totalCommits =
+    (user.contributionsCollection.totalCommitContributions || 0) +
+    (user.contributionsCollection.restrictedContributionsCount || 0);
   if (years.length > 0) {
     const yearFields = years
-      .map((y) => `y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") { totalCommitContributions }`)
+      .map(
+        (y) =>
+          `y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") { totalCommitContributions restrictedContributionsCount }`
+      )
       .join('\n');
     const yearData = await graphql(token, `query($login: String!) { user(login: $login) { ${yearFields} } }`, { login });
-    const summed = years.reduce((acc, y) => acc + (yearData.user?.[`y${y}`]?.totalCommitContributions || 0), 0);
+    const summed = years.reduce(
+      (acc, y) =>
+        acc +
+        (yearData.user?.[`y${y}`]?.totalCommitContributions || 0) +
+        (yearData.user?.[`y${y}`]?.restrictedContributionsCount || 0),
+      0
+    );
     totalCommits = Math.max(totalCommits, summed);
   }
 

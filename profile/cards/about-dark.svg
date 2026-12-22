@@ -22,35 +22,35 @@
       .branch, .row { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="1279" height="279" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
-  <text x="34" y="44" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700"><tspan fill="#E1141A">$</tspan><tspan fill="#FBF3EC"> git log --graph</tspan></text>
-  <line class="branch" x1="46" y1="86" x2="46" y2="212" stroke="#9A1218" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="0.5" y="0.5" width="1279" height="279" rx="16" fill="#090E18" stroke="#1B2A42" stroke-width="1"/>
+  <text x="34" y="44" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700"><tspan fill="#2F8BFF">$</tspan><tspan fill="#EEF6FF"> git log --graph</tspan></text>
+  <line class="branch" x1="46" y1="86" x2="46" y2="212" stroke="#1967D2" stroke-width="2.5" stroke-linecap="round"/>
   <g class="row" style="animation-delay:0.20s">
-      <rect x="41" y="81" width="10" height="10" rx="2.5" fill="#FF5A5E"/>
-      <text x="68" y="92" font-family="'JetBrains Mono',monospace" font-size="14" fill="#E1141A">7dd39eb</text>
-      <text x="150" y="92" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#FF5A5E">(HEAD -&gt; main)</text>
-      <text x="286" y="92" font-family="'JetBrains Mono',monospace" font-size="15"><tspan font-weight="700" fill="#FBF3EC">build:</tspan><tspan fill="#FBF3EC"> omni-drive X-Drive AMR on ROS 2 Jazzy &amp; STM32</tspan></text>
-      <text x="1246" y="92" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14" fill="#A98F8B">today</text>
+      <rect x="41" y="81" width="10" height="10" rx="2.5" fill="#66C2FF"/>
+      <text x="68" y="92" font-family="'JetBrains Mono',monospace" font-size="14" fill="#2F8BFF">7dd39eb</text>
+      <text x="150" y="92" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#66C2FF">(HEAD -&gt; main)</text>
+      <text x="286" y="92" font-family="'JetBrains Mono',monospace" font-size="15"><tspan font-weight="700" fill="#EEF6FF">build:</tspan><tspan fill="#EEF6FF"> omni-drive X-Drive AMR on ROS 2 Jazzy &amp; STM32</tspan></text>
+      <text x="1246" y="92" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14" fill="#8AA4C8">today</text>
     </g>
   <g class="row" style="animation-delay:0.52s">
-      <rect x="41" y="123" width="10" height="10" rx="2.5" fill="#FF5A5E"/>
-      <text x="68" y="134" font-family="'JetBrains Mono',monospace" font-size="14" fill="#E1141A">bb45648</text>
+      <rect x="41" y="123" width="10" height="10" rx="2.5" fill="#66C2FF"/>
+      <text x="68" y="134" font-family="'JetBrains Mono',monospace" font-size="14" fill="#2F8BFF">bb45648</text>
       
-      <text x="154" y="134" font-family="'JetBrains Mono',monospace" font-size="15"><tspan font-weight="700" fill="#FBF3EC">learn:</tspan><tspan fill="#FBF3EC"> VLN, embodied AI &amp; real-time DDS perception</tspan></text>
-      <text x="1246" y="134" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14" fill="#A98F8B">this week</text>
+      <text x="154" y="134" font-family="'JetBrains Mono',monospace" font-size="15"><tspan font-weight="700" fill="#EEF6FF">learn:</tspan><tspan fill="#EEF6FF"> VLN, embodied AI &amp; real-time DDS perception</tspan></text>
+      <text x="1246" y="134" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14" fill="#8AA4C8">this week</text>
     </g>
   <g class="row" style="animation-delay:0.84s">
-      <rect x="41" y="165" width="10" height="10" rx="2.5" fill="#FF5A5E"/>
-      <text x="68" y="176" font-family="'JetBrains Mono',monospace" font-size="14" fill="#E1141A">f5cafe7</text>
+      <rect x="41" y="165" width="10" height="10" rx="2.5" fill="#66C2FF"/>
+      <text x="68" y="176" font-family="'JetBrains Mono',monospace" font-size="14" fill="#2F8BFF">f5cafe7</text>
       
-      <text x="154" y="176" font-family="'JetBrains Mono',monospace" font-size="15"><tspan font-weight="700" fill="#FBF3EC">ship:</tspan><tspan fill="#FBF3EC"> CodeCoach v2 Socratic AI tutor &amp; MCP server</tspan></text>
-      <text x="1246" y="176" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14" fill="#A98F8B">last month</text>
+      <text x="154" y="176" font-family="'JetBrains Mono',monospace" font-size="15"><tspan font-weight="700" fill="#EEF6FF">ship:</tspan><tspan fill="#EEF6FF"> CodeCoach v2 Socratic AI tutor &amp; MCP server</tspan></text>
+      <text x="1246" y="176" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14" fill="#8AA4C8">last month</text>
     </g>
   <g class="row" style="animation-delay:1.16s">
-      <rect x="41" y="207" width="10" height="10" rx="2.5" fill="#FF5A5E"/>
-      <text x="68" y="218" font-family="'JetBrains Mono',monospace" font-size="14" fill="#E1141A">f5e798b</text>
+      <rect x="41" y="207" width="10" height="10" rx="2.5" fill="#66C2FF"/>
+      <text x="68" y="218" font-family="'JetBrains Mono',monospace" font-size="14" fill="#2F8BFF">f5e798b</text>
       
-      <text x="154" y="218" font-family="'JetBrains Mono',monospace" font-size="15"><tspan font-weight="700" fill="#FBF3EC">init:</tspan><tspan fill="#FBF3EC"> joined GitHub &amp; started Robotics at UTC</tspan></text>
-      <text x="1246" y="218" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14" fill="#A98F8B">2024</text>
+      <text x="154" y="218" font-family="'JetBrains Mono',monospace" font-size="15"><tspan font-weight="700" fill="#EEF6FF">init:</tspan><tspan fill="#EEF6FF"> joined GitHub &amp; started Robotics at UTC</tspan></text>
+      <text x="1246" y="218" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14" fill="#8AA4C8">2024</text>
     </g>
 </svg>
