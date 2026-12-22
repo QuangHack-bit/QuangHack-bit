@@ -65,7 +65,6 @@ const PIXEL_FONT = {
   ' ': ['00', '00', '00', '00', '00', '00', '00'],
 };
 
-// Clean 24x24 line/solid fallback icons when simple-icons does not include an icon
 const CUSTOM_ICONS = {
   java:
     '<path d="M5 10.5H15.5V14C15.5 16.5 13.5 18.5 11 18.5H9.5C7 18.5 5 16.5 5 14V10.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 11.5H17.5C18.9 11.5 19.8 12.4 19.8 13.7C19.8 15 18.9 16 17.5 16H15.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4 21H17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M8.5 7.5C8.5 6.2 9.8 5.8 9.8 4.5C9.8 3.6 9.1 3 8.5 2.5M12.5 7.5C12.5 6.2 13.8 5.8 13.8 4.5C13.8 3.6 13.1 3 12.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
@@ -147,6 +146,13 @@ function formatDateShort(iso) {
   return `${months[(m || 1) - 1]} ${d}, ${y}`;
 }
 
+function formatMonthYear(iso) {
+  if (!iso) return '';
+  const [y, m] = iso.slice(0, 10).split('-').map(Number);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${months[(m || 1) - 1]} ${y}`;
+}
+
 function getSimpleIconMarkup(iconSlug, color) {
   if (!iconSlug) {
     return CUSTOM_ICONS.fallback.replaceAll('currentColor', color);
@@ -163,7 +169,6 @@ function getSimpleIconMarkup(iconSlug, color) {
   return CUSTOM_ICONS.fallback.replaceAll('currentColor', color);
 }
 
-// Generate deterministic sample data when profile/data/github.json does not exist
 function buildSampleData(username) {
   const rand = mulberry32(42026);
   const weeks = [];
@@ -206,6 +211,7 @@ function buildSampleData(username) {
       repos: 24,
       followers: 18,
     },
+    repoMeta: {},
     languages: [
       { name: 'Python', size: 350000 },
       { name: 'CMake', size: 220000 },
@@ -227,7 +233,6 @@ function buildSampleData(username) {
   };
 }
 
-// Compute 40x40 portrait luminance grid with smart background removal
 async function buildAvatarMosaic(config) {
   const avatarCfg = config.avatar || {};
   const avatarPath = path.resolve(ROOT_DIR, avatarCfg.file || 'profile/avatar.jpg');
@@ -255,7 +260,6 @@ async function buildAvatarMosaic(config) {
   const isBg = new Uint8Array(N * N);
   const bgThreshold = avatarCfg.bgThreshold ?? 44;
 
-  // Pass 1: Remove dark circular outer corners if avatar has black matte border
   const cornerIds = [0, N - 1, (N - 1) * N, N * N - 1];
   const darkCorners = cornerIds.filter((i) => luma(px(i)) < 22).length;
   let circularRemoved = 0;
@@ -294,7 +298,6 @@ async function buildAvatarMosaic(config) {
         }
       }
     }
-    // Absorb 1-2px anti-aliased grey ring pixels directly bordering the black circular cutout
     const rim = [];
     for (let y = 0; y < N; y++) {
       for (let x = 0; x < N; x++) {
@@ -311,7 +314,6 @@ async function buildAvatarMosaic(config) {
     for (const i of rim) isBg[i] = 1;
   }
 
-  // Pass 2: Flood-fill plain light background connected to outer/circular boundary
   const borderCandidates = [];
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
@@ -329,7 +331,6 @@ async function buildAvatarMosaic(config) {
             (y < N - 1 && isBg[i + N])));
       if (touchesEdge) {
         const rgb = px(i);
-        // Only treat high-brightness, low-saturation border pixels as plain background
         if (luma(rgb) > 150 && sat(rgb) < 62) {
           borderCandidates.push({ idx: i, rgb });
         }
@@ -366,7 +367,6 @@ async function buildAvatarMosaic(config) {
         const ni = ny * N + nx;
         if (isBg[ni]) continue;
         const rgb = px(ni);
-        // Also absorb thin pale tile grout lines inside the plain wall
         const similarToBg = dist(rgb, avgBg) < bgThreshold && sat(rgb) < 64;
         const tileGrout = luma(rgb) > 115 && sat(rgb) < 42 && rgb[2] >= rgb[0] - 8 && dist(rgb, avgBg) < bgThreshold + 26;
         if (similarToBg || tileGrout) {
@@ -377,7 +377,6 @@ async function buildAvatarMosaic(config) {
     }
   }
 
-  // Clean isolated 1-pixel rim speckles touching >= 3 background neighbors
   if (circularRemoved > 30) {
     for (let pass = 0; pass < 2; pass++) {
       const drop = [];
@@ -397,7 +396,6 @@ async function buildAvatarMosaic(config) {
     }
   }
 
-  // Normalize foreground luminance across 7 accent levels (1..7)
   const fgLumas = [];
   for (let i = 0; i < N * N; i++) {
     if (!isBg[i]) fgLumas.push(luma(px(i)));
@@ -417,9 +415,7 @@ async function buildAvatarMosaic(config) {
       continue;
     }
     const norm = Math.max(0, Math.min(1, (luma(px(i)) - pLow) / span));
-    // Dark mode: brighter highlight = higher shade (7 = bright coral), shadows = dark maroon (1)
     darkGrid[i] = 1 + Math.min(6, Math.floor(norm * 7));
-    // Light mode: flipped so darker outlines/features = deepest crimson (7), highlights = soft tint (1)
     lightGrid[i] = 1 + Math.min(6, Math.floor((1 - norm) * 7));
   }
 
@@ -452,33 +448,32 @@ async function createFontSubsetter() {
 }
 
 function cardChrome(w, h, pal) {
-  return `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="16" fill="${pal.card}" stroke="${pal.border}" stroke-width="1"/>`;
+  return `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="16" fill="${pal.card}" stroke="${pal.border}" stroke-width="1.2"/>`;
 }
 
 function sampleBadge(w, pal, isSample) {
   if (!isSample) return '';
-  const bx = w - 122;
+  const bx = w - 124;
   return `<g>
-    <rect x="${bx}" y="22" width="94" height="24" rx="6" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>
-    <text x="${bx + 47}" y="38" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="${pal.secondary}">Sample data</text>
+    <rect x="${bx}" y="20" width="96" height="26" rx="6" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>
+    <text x="${bx + 48}" y="37" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="${pal.secondary}">Sample data</text>
   </g>`;
 }
 
 function terminalTitle(x, y, cmd, pal) {
-  return `<text x="${x}" y="${y}" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700"><tspan fill="${pal.squares[3]}">$</tspan><tspan fill="${pal.text}"> ${esc(cmd)}</tspan></text>`;
+  return `<text x="${x}" y="${y}" font-family="'JetBrains Mono',monospace" font-size="17" font-weight="700"><tspan fill="${pal.accent || pal.squares[3]}">$</tspan><tspan fill="${pal.text}"> ${esc(cmd)}</tspan></text>`;
 }
 
-// 1. HEADER CARD (1280x420)
+// 1. HEADER CARD (1280x448) — Portrait Mosaic + Pixel Name + Role + Location + Recruiter Status Pill
 async function renderHeader(config, mode, mosaic, embedFontCss) {
   const W = 1280;
-  const H = 420;
+  const H = 448;
   const pal = config.colors[mode];
   const gridLevels = mode === 'dark' ? mosaic.dark : mosaic.light;
   const N = mosaic.size;
 
-  // Left 40x40 portrait mosaic
   const mX0 = 38;
-  const mY0 = 34;
+  const mY0 = 48;
   const mPitch = 8.8;
   const mSize = 7.2;
   const portraitRects = [];
@@ -491,18 +486,17 @@ async function renderHeader(config, mode, mosaic, embedFontCss) {
       const fill = pal.portrait[lvl];
       if (lvl === 0) {
         portraitRects.push(
-          `<rect x="${x}" y="${y}" width="${mSize}" height="${mSize}" rx="1.5" fill="${fill}"/>`
+          `<rect x="${x}" y="${y}" width="${mSize}" height="${mSize}" rx="1.6" fill="${fill}"/>`
         );
       } else {
         const delay = (((r + c) / (2 * N)) * 1.45).toFixed(2);
         portraitRects.push(
-          `<rect class="px" x="${x}" y="${y}" width="${mSize}" height="${mSize}" rx="1.5" fill="${fill}" style="animation-delay:${delay}s"/>`
+          `<rect class="px" x="${x}" y="${y}" width="${mSize}" height="${mSize}" rx="1.6" fill="${fill}" style="animation-delay:${delay}s"/>`
         );
       }
     }
   }
 
-  // Right 5x7 pixel-font contribution grid for headerName
   const nameUpper = (config.headerName || config.username).toUpperCase().slice(0, 8);
   const glyphs = nameUpper.split('').map((ch) => PIXEL_FONT[ch] || PIXEL_FONT[' ']);
   const glyphCols = [];
@@ -523,17 +517,17 @@ async function renderHeader(config, mode, mosaic, embedFontCss) {
   const totalCols = glyphCols.length + padX * 2;
   const totalRows = 7 + padY * 2;
   const rightLeft = 434;
-  const rightWidth = W - rightLeft - 36; // 810px
-  const nPitch = Math.min(15.2, Math.floor((rightWidth / totalCols) * 10) / 10);
+  const rightWidth = W - rightLeft - 36;
+  const nPitch = Math.min(15.0, Math.floor((rightWidth / totalCols) * 10) / 10);
   const nSize = +(nPitch - 2.6).toFixed(1);
   const nGridW = totalCols * nPitch - 2.6;
   const nX0 = rightLeft + (rightWidth - nGridW) / 2;
-  const nY0 = 58;
+  const nY0 = 52;
 
   const rand = mulberry32(90210);
   const nameRects = [];
   const letterFill = mode === 'dark' ? pal.squares[4] : pal.squares[3];
-  const sweepFill = pal.sweep || (mode === 'dark' ? '#D6EEFF' : '#66C2FF');
+  const sweepFill = pal.sweep || (mode === 'dark' ? '#E0F2FE' : '#60A5FA');
 
   for (let r = 0; r < totalRows; r++) {
     for (let c = 0; c < totalCols; c++) {
@@ -549,16 +543,16 @@ async function renderHeader(config, mode, mosaic, embedFontCss) {
       if (isLetter) {
         const delay = (0.25 + (c / totalCols) * 1.35).toFixed(2);
         nameRects.push(
-          `<rect class="nm" x="${x}" y="${y}" width="${nSize}" height="${nSize}" rx="2.3" fill="${letterFill}" style="animation-delay:${delay}s"/>`
+          `<rect class="nm" x="${x}" y="${y}" width="${nSize}" height="${nSize}" rx="2.4" fill="${letterFill}" style="animation-delay:${delay}s"/>`
         );
       } else if (initLevel > 0) {
         const delay = ((c / totalCols) * 0.55).toFixed(2);
         nameRects.push(
-          `<rect class="bg${initLevel}" x="${x}" y="${y}" width="${nSize}" height="${nSize}" rx="2.3" fill="${pal.squares[0]}" style="animation-delay:${delay}s"/>`
+          `<rect class="bg${initLevel}" x="${x}" y="${y}" width="${nSize}" height="${nSize}" rx="2.4" fill="${pal.squares[0]}" style="animation-delay:${delay}s"/>`
         );
       } else {
         nameRects.push(
-          `<rect x="${x}" y="${y}" width="${nSize}" height="${nSize}" rx="2.3" fill="${pal.squares[0]}"/>`
+          `<rect x="${x}" y="${y}" width="${nSize}" height="${nSize}" rx="2.4" fill="${pal.squares[0]}"/>`
         );
       }
     }
@@ -566,19 +560,32 @@ async function renderHeader(config, mode, mosaic, embedFontCss) {
 
   const centerX = rightLeft + rightWidth / 2;
   const roleLines = wrapText(config.role, 36, 2);
-  const roleBaseY = roleLines.length === 1 ? 286 : 274;
+  const roleBaseY = roleLines.length === 1 ? 268 : 258;
   const roleSvg = roleLines
     .map(
       (line, idx) =>
-        `<text class="meta" x="${centerX}" y="${roleBaseY + idx * 30}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="19" font-weight="700" fill="${pal.text}">${esc(line)}</text>`
+        `<text class="meta" x="${centerX}" y="${roleBaseY + idx * 30}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="20" font-weight="700" fill="${pal.text}">${esc(line)}</text>`
     )
     .join('\n  ');
 
-  const locY = roleBaseY + roleLines.length * 30 + 22;
+  const locY = roleBaseY + roleLines.length * 30 + 18;
   const locText = config.location || '';
-  const pinX = centerX - (locText.length * 9.6) / 2 - 14;
+  const pinX = centerX - (locText.length * 9.8) / 2 - 14;
 
-  const fontCss = await embedFontCss(locText, roleLines.join(' '));
+  const statusText = config.status || '';
+  const pillW = Math.min(754, Math.max(420, Math.round(statusText.length * 8.15 + 58)));
+  const pillX = centerX - pillW / 2;
+  const pillY = 362;
+  const teal = pal.teal || pal.squares[3];
+  const statusSvg = statusText
+    ? `<g class="meta">
+    <rect x="${pillX.toFixed(1)}" y="${pillY}" width="${pillW}" height="38" rx="10" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1.2"/>
+    <circle class="pulse" cx="${(pillX + 22).toFixed(1)}" cy="${pillY + 19}" r="4.5" fill="${teal}"/>
+    <text x="${(pillX + 38).toFixed(1)}" y="${pillY + 24}" font-family="'JetBrains Mono',monospace" font-size="13.5" font-weight="400" fill="${pal.text}">${esc(statusText)}</text>
+  </g>`
+    : '';
+
+  const fontCss = await embedFontCss(locText + statusText, roleLines.join(' '));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(config.headerName)} - ${esc(config.role)}">
   <style>
@@ -590,6 +597,7 @@ async function renderHeader(config, mode, mosaic, embedFontCss) {
     .bg3 { animation: bg-fade-3 12s ease-in-out infinite both; }
     .bg4 { animation: bg-fade-4 12s ease-in-out infinite both; }
     .meta { animation: meta-in 12s ease-out infinite both; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: dot-pulse 2.4s ease-in-out infinite; }
     @keyframes px-pop {
       0% { opacity: 0; transform: scale(0.35); }
       5% { opacity: 1; transform: scale(1); }
@@ -606,58 +614,102 @@ async function renderHeader(config, mode, mosaic, embedFontCss) {
       88% { fill: ${pal.squares[1]}; opacity: 0.45; transform: scale(0.92); }
       100% { fill: ${pal.squares[1]}; opacity: 0.55; transform: scale(0.92); }
     }
-    @keyframes bg-fade-1 {
-      0%, 6% { fill: ${pal.squares[1]}; }
-      15%, 84% { fill: ${pal.squares[0]}; }
-      92%, 100% { fill: ${pal.squares[1]}; }
-    }
-    @keyframes bg-fade-2 {
-      0%, 6% { fill: ${pal.squares[2]}; }
-      15%, 84% { fill: ${pal.squares[0]}; }
-      92%, 100% { fill: ${pal.squares[2]}; }
-    }
-    @keyframes bg-fade-3 {
-      0%, 6% { fill: ${pal.squares[3]}; }
-      15%, 84% { fill: ${pal.squares[0]}; }
-      92%, 100% { fill: ${pal.squares[3]}; }
-    }
-    @keyframes bg-fade-4 {
-      0%, 6% { fill: ${pal.squares[4]}; }
-      15%, 84% { fill: ${pal.squares[0]}; }
-      92%, 100% { fill: ${pal.squares[4]}; }
-    }
+    @keyframes bg-fade-1 { 0%, 6% { fill: ${pal.squares[1]}; } 15%, 84% { fill: ${pal.squares[0]}; } 92%, 100% { fill: ${pal.squares[1]}; } }
+    @keyframes bg-fade-2 { 0%, 6% { fill: ${pal.squares[2]}; } 15%, 84% { fill: ${pal.squares[0]}; } 92%, 100% { fill: ${pal.squares[2]}; } }
+    @keyframes bg-fade-3 { 0%, 6% { fill: ${pal.squares[3]}; } 15%, 84% { fill: ${pal.squares[0]}; } 92%, 100% { fill: ${pal.squares[3]}; } }
+    @keyframes bg-fade-4 { 0%, 6% { fill: ${pal.squares[4]}; } 15%, 84% { fill: ${pal.squares[0]}; } 92%, 100% { fill: ${pal.squares[4]}; } }
     @keyframes meta-in {
       0%, 8% { opacity: 0; transform: translateY(6px); }
       15%, 83% { opacity: 1; transform: translateY(0); }
       90%, 100% { opacity: 0; transform: translateY(6px); }
     }
+    @keyframes dot-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.78); }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .px, .nm, .bg1, .bg2, .bg3, .bg4, .meta { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .px, .nm, .bg1, .bg2, .bg3, .bg4, .meta, .pulse { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
   </style>
   ${cardChrome(W, H, pal)}
-  <g>
-    ${portraitRects.join('\n    ')}
-  </g>
-  <g>
-    ${nameRects.join('\n    ')}
-  </g>
+  <g>${portraitRects.join('\n    ')}</g>
+  <g>${nameRects.join('\n    ')}</g>
   ${roleSvg}
   <g class="meta">
-    <circle cx="${pinX.toFixed(1)}" cy="${locY - 5}" r="4" fill="${pal.squares[3]}"/>
-    <text x="${centerX + 4}" y="${locY}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15" font-weight="400" fill="${pal.secondary}">${esc(locText)}</text>
+    <circle cx="${pinX.toFixed(1)}" cy="${locY - 5}" r="4.2" fill="${pal.accent || pal.squares[3]}"/>
+    <text x="${centerX + 4}" y="${locY}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15.5" font-weight="400" fill="${pal.secondary}">${esc(locText)}</text>
   </g>
+  ${statusSvg}
 </svg>`;
 }
 
-// 2. ABOUT CARD (1280x246)
+// 1B. HIGHLIGHTS CARD (1280x208) — Recruiter 3-second Credibility Strip
+async function renderHighlights(config, mode, embedFontCss) {
+  const W = 1280;
+  const H = 208;
+  const pal = config.colors[mode];
+  const items = (config.highlights || []).slice(0, 4);
+  const gap = 16;
+  const padX = 34;
+  const cardW = (W - padX * 2 - gap * (items.length - 1)) / Math.max(1, items.length);
+  const cardY = 64;
+  const cardH = 118;
+  const teal = pal.teal || pal.squares[3];
+  const accent = pal.accent || pal.squares[3];
+
+  const regularBag = ['CREDENTIALS & FOCUS'];
+  const boldBag = ['$ cat highlights.log'];
+  const tiles = items.map((item, idx) => {
+    const x = +(padX + idx * (cardW + gap)).toFixed(1);
+    const delay = (0.12 + idx * 0.14).toFixed(2);
+    const barColor = idx === 0 || idx === 3 ? teal : accent;
+    boldBag.push(item.kicker, item.title);
+    regularBag.push(item.detail, item.meta);
+
+    return `<g class="hi" style="animation-delay:${delay}s">
+      <rect x="${x}" y="${cardY}" width="${cardW.toFixed(1)}" height="${cardH}" rx="12" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>
+      <rect x="${(x + 18).toFixed(1)}" y="${cardY + 14}" width="36" height="3.5" rx="1.8" fill="${barColor}"/>
+      <text x="${(x + 18).toFixed(1)}" y="${cardY + 35}" font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="700" fill="${barColor}">${esc(item.kicker)}</text>
+      <text x="${(x + 18).toFixed(1)}" y="${cardY + 61}" font-family="'JetBrains Mono',monospace" font-size="17" font-weight="700" fill="${pal.text}">${esc(truncate(item.title, 20))}</text>
+      <text x="${(x + 18).toFixed(1)}" y="${cardY + 84}" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="${pal.secondary}">${esc(truncate(item.detail, 31))}</text>
+      <text x="${(x + 18).toFixed(1)}" y="${cardY + 104}" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="${pal.muted || pal.secondary}">${esc(truncate(item.meta, 34))}</text>
+    </g>`;
+  });
+
+  const fontCss = await embedFontCss(regularBag.join(''), boldBag.join(''));
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Engineering highlights of ${esc(config.username)}">
+  <style>
+    ${fontCss}
+    .hi { animation: hi-in 12s cubic-bezier(.22,1,.36,1) infinite both; }
+    @keyframes hi-in {
+      0% { opacity: 0; transform: translateY(10px); }
+      6% { opacity: 1; transform: translateY(0); }
+      83% { opacity: 1; transform: translateY(0); }
+      89% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hi { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  ${cardChrome(W, H, pal)}
+  ${terminalTitle(34, 42, 'cat highlights.log', pal)}
+  <text x="${W - 34}" y="41" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="12" fill="${pal.muted || pal.secondary}">CREDENTIALS &amp; FOCUS</text>
+  ${tiles.join('\n  ')}
+</svg>`;
+}
+
+// 2. ABOUT CARD (1280x264)
 async function renderAbout(config, mode, embedFontCss) {
   const W = 1280;
   const rows = config.about || [];
-  const rowStep = 42;
-  const firstY = 92;
-  const H = Math.max(230, firstY + rows.length * rowStep + 20);
+  const rowStep = 44;
+  const firstY = 96;
+  const H = Math.max(244, firstY + rows.length * rowStep + 18);
   const pal = config.colors[mode];
+  const teal = pal.teal || pal.squares[3];
+  const accent = pal.accent || pal.squares[3];
 
   const lineX = 46;
   const lineY1 = firstY - 6;
@@ -669,10 +721,9 @@ async function renderAbout(config, mode, embedFontCss) {
   const rowEls = rows.map((item, idx) => {
     const y = firstY + idx * rowStep;
     const hash = shortHash(item.message);
-    const delay = (0.2 + idx * 0.32).toFixed(2);
+    const delay = (0.2 + idx * 0.3).toFixed(2);
     const isHead = idx === 0;
 
-    // Split conventional prefix (e.g. "build: ...")
     const colonIdx = item.message.indexOf(':');
     let msgMarkup;
     if (colonIdx > 0 && colonIdx <= 12) {
@@ -680,26 +731,29 @@ async function renderAbout(config, mode, embedFontCss) {
       const rest = item.message.slice(colonIdx + 1);
       boldBag.push(prefix);
       regularBag.push(rest);
-      msgMarkup = `<tspan font-weight="700" fill="${pal.text}">${esc(prefix)}</tspan><tspan fill="${pal.text}">${esc(rest)}</tspan>`;
+      msgMarkup = `<tspan font-weight="700" fill="${pal.text}">${esc(prefix)}</tspan><tspan fill="${pal.secondary}">${esc(rest)}</tspan>`;
     } else {
       regularBag.push(item.message);
       msgMarkup = `<tspan fill="${pal.text}">${esc(item.message)}</tspan>`;
     }
 
     regularBag.push(hash, item.date);
-    if (isHead) boldBag.push('(HEAD -> main)');
+    if (isHead) boldBag.push('HEAD -> main');
 
     const msgX = isHead ? 286 : 154;
     const headSvg = isHead
-      ? `<text x="150" y="${y}" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="${pal.squares[mode === 'dark' ? 4 : 3]}">(HEAD -&gt; main)</text>`
+      ? `<g>
+          <rect x="148" y="${y - 17}" width="124" height="24" rx="6" fill="${pal.tile}" stroke="${teal}" stroke-width="1"/>
+          <text x="210" y="${y - 1}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="${teal}">HEAD -&gt; main</text>
+        </g>`
       : '';
 
     return `<g class="row" style="animation-delay:${delay}s">
-      <rect x="${lineX - 5}" y="${y - 11}" width="10" height="10" rx="2.5" fill="${pal.squares[mode === 'dark' ? 4 : 3]}"/>
-      <text x="68" y="${y}" font-family="'JetBrains Mono',monospace" font-size="14" fill="${pal.squares[mode === 'dark' ? 3 : 4]}">${esc(hash)}</text>
+      <rect x="${lineX - 5.5}" y="${y - 11.5}" width="11" height="11" rx="2.8" fill="${isHead ? teal : accent}"/>
+      <text x="70" y="${y}" font-family="'JetBrains Mono',monospace" font-size="14.5" fill="${accent}">${esc(hash)}</text>
       ${headSvg}
-      <text x="${msgX}" y="${y}" font-family="'JetBrains Mono',monospace" font-size="15">${msgMarkup}</text>
-      <text x="${W - 34}" y="${y}" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14" fill="${pal.secondary}">${esc(item.date)}</text>
+      <text x="${msgX}" y="${y}" font-family="'JetBrains Mono',monospace" font-size="15.5">${msgMarkup}</text>
+      <text x="${W - 34}" y="${y}" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="14.5" fill="${pal.muted || pal.secondary}">${esc(item.date)}</text>
     </g>`;
   });
 
@@ -735,7 +789,145 @@ async function renderAbout(config, mode, embedFontCss) {
 </svg>`;
 }
 
-// 3. STACK CARD (1280x326)
+// 2B. ROBOTICS ARCHITECTURE PIPELINE CARD (1280x314)
+async function renderArchitecture(config, mode, embedFontCss) {
+  const W = 1280;
+  const H = 314;
+  const pal = config.colors[mode];
+  const arch = config.architecture;
+  const nodes = (arch?.nodes || []).slice(0, 6);
+  const teal = pal.teal || pal.squares[3];
+  const accent = pal.accent || pal.squares[3];
+
+  const padX = 34;
+  const gap = 30;
+  const nodeW = (W - padX * 2 - gap * (nodes.length - 1)) / Math.max(1, nodes.length); // ~177px
+  const nodeY = 96;
+  const nodeH = 104;
+
+  const regularBag = [arch.badge || 'LIVE SYSTEM STACK', arch.feedbackLabel || ''];
+  const boldBag = [`$ ${arch.command}`, 'HIGH-LEVEL · ORANGE PI 5 (ROS 2 JAZZY)', 'BRIDGE', 'LOW-LEVEL · STM32F407 BARE-METAL C'];
+
+  const nodeEls = [];
+  const packetEls = [];
+  const centers = [];
+
+  nodes.forEach((n, i) => {
+    const x = +(padX + i * (nodeW + gap)).toFixed(1);
+    const cx = +(x + nodeW / 2).toFixed(1);
+    centers.push(cx);
+    const delay = (0.1 + i * 0.14).toFixed(2);
+    const isBridge = i === 3;
+    const isLow = i >= 4;
+    const tagColor = isBridge ? teal : isLow ? pal.squares[4] : accent;
+    const strokeColor = isBridge ? teal : pal.border;
+
+    boldBag.push(n.layer, n.title);
+    regularBag.push(n.sub);
+
+    nodeEls.push(`<g class="nd" style="animation-delay:${delay}s">
+      <rect x="${x}" y="${nodeY}" width="${nodeW.toFixed(1)}" height="${nodeH}" rx="11" fill="${pal.tile}" stroke="${strokeColor}" stroke-width="${isBridge ? '1.4' : '1'}"/>
+      <rect x="${(x + 14).toFixed(1)}" y="${nodeY + 14}" width="8" height="8" rx="2" fill="${tagColor}"/>
+      <text x="${(x + 28).toFixed(1)}" y="${nodeY + 22}" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="700" fill="${tagColor}">${esc(n.layer)}</text>
+      <text x="${cx}" y="${nodeY + 58}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="15.5" font-weight="700" fill="${pal.text}">${esc(n.title)}</text>
+      <text x="${cx}" y="${nodeY + 84}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" fill="${pal.secondary}">${esc(n.sub)}</text>
+    </g>`);
+
+    // Forward animated packet squares between node i and i+1
+    if (i < nodes.length - 1) {
+      const gx = x + nodeW + 3;
+      const midY = nodeY + nodeH / 2 - 3;
+      for (let p = 0; p < 3; p++) {
+        const px = +(gx + p * 8.2).toFixed(1);
+        const pd = (0.4 + i * 0.28 + p * 0.09).toFixed(2);
+        packetEls.push(
+          `<rect class="pkt" x="${px}" y="${midY}" width="6" height="6" rx="1.5" fill="${pal.squares[4]}" style="animation-delay:${pd}s"/>`
+        );
+      }
+    }
+  });
+
+  // Domain group brackets above nodes
+  const highEnd = padX + 3 * nodeW + 2 * gap;
+  const bridgeX = padX + 3 * (nodeW + gap);
+  const lowX = padX + 4 * (nodeW + gap);
+  const lowEnd = W - padX;
+
+  // Closed-loop feedback path from node 5 (4x Omni Base) back to node 4 (STM32 PI) and node 1 (SLAM + EKF)
+  const fbY = 238;
+  const xStart = centers[5];
+  const xPi = centers[4];
+  const xEkf = centers[1];
+  const fbSquares = [];
+  const fbCount = 34;
+  for (let i = 0; i < fbCount; i++) {
+    const t = i / (fbCount - 1);
+    const fx = +(xStart - t * (xStart - xEkf) - 3).toFixed(1);
+    const fd = (1.6 + i * 0.045).toFixed(2);
+    fbSquares.push(
+      `<rect class="fbp" x="${fx}" y="${fbY - 3}" width="6" height="6" rx="1.5" fill="${teal}" style="animation-delay:${fd}s"/>`
+    );
+  }
+
+  const fontCss = await embedFontCss(regularBag.join(''), boldBag.join(''));
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="AMR_OMNI_2027 Robotics System Architecture Pipeline">
+  <style>
+    ${fontCss}
+    .nd { animation: nd-in 13s cubic-bezier(.22,1,.36,1) infinite both; }
+    .pkt { transform-box: fill-box; transform-origin: center; animation: pkt-flow 2.6s ease-in-out infinite; }
+    .fbp { transform-box: fill-box; transform-origin: center; animation: fbp-flow 3.2s ease-in-out infinite; }
+    @keyframes nd-in {
+      0% { opacity: 0; transform: translateY(8px); }
+      5% { opacity: 1; transform: translateY(0); }
+      84% { opacity: 1; transform: translateY(0); }
+      90% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 0; transform: translateY(8px); }
+    }
+    @keyframes pkt-flow {
+      0%, 100% { opacity: 0.22; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1.15); }
+      70% { opacity: 0.35; transform: scale(0.88); }
+    }
+    @keyframes fbp-flow {
+      0%, 100% { opacity: 0.18; transform: scale(0.75); }
+      35% { opacity: 0.95; transform: scale(1.1); }
+      65% { opacity: 0.25; transform: scale(0.85); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nd, .pkt, .fbp { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  ${cardChrome(W, H, pal)}
+  ${terminalTitle(34, 42, arch.command, pal)}
+  <g>
+    <rect x="${W - 196}" y="22" width="162" height="26" rx="7" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>
+    <circle cx="${W - 179}" cy="35" r="4" fill="${teal}"/>
+    <text x="${W - 167}" y="39" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="${pal.secondary}">${esc(arch.badge)}</text>
+  </g>
+  <g font-family="'JetBrains Mono',monospace" font-size="11" font-weight="700">
+    <text x="${((padX + highEnd) / 2).toFixed(1)}" y="78" text-anchor="middle" fill="${pal.muted || pal.secondary}">HIGH-LEVEL · ORANGE PI 5 (ROS 2 JAZZY)</text>
+    <line x1="${padX}" y1="84" x2="${highEnd.toFixed(1)}" y2="84" stroke="${pal.border}" stroke-width="1"/>
+    <text x="${(bridgeX + nodeW / 2).toFixed(1)}" y="78" text-anchor="middle" fill="${teal}">BRIDGE</text>
+    <line x1="${bridgeX.toFixed(1)}" y1="84" x2="${(bridgeX + nodeW).toFixed(1)}" y2="84" stroke="${teal}" stroke-width="1" opacity="0.6"/>
+    <text x="${((lowX + lowEnd) / 2).toFixed(1)}" y="78" text-anchor="middle" fill="${pal.muted || pal.secondary}">LOW-LEVEL · STM32F407 BARE-METAL C</text>
+    <line x1="${lowX.toFixed(1)}" y1="84" x2="${lowEnd}" y2="84" stroke="${pal.border}" stroke-width="1"/>
+  </g>
+  ${nodeEls.join('\n  ')}
+  <g>${packetEls.join('')}</g>
+  <g fill="none" stroke="${teal}" stroke-width="1.5" opacity="0.55">
+    <path d="M${xStart} ${nodeY + nodeH} V${fbY} H${xEkf} V${nodeY + nodeH + 5}"/>
+    <path d="M${xPi} ${fbY} V${nodeY + nodeH + 5}"/>
+  </g>
+  <polygon points="${xEkf},${nodeY + nodeH + 1} ${xEkf - 5},${nodeY + nodeH + 9} ${xEkf + 5},${nodeY + nodeH + 9}" fill="${teal}"/>
+  <polygon points="${xPi},${nodeY + nodeH + 1} ${xPi - 5},${nodeY + nodeH + 9} ${xPi + 5},${nodeY + nodeH + 9}" fill="${teal}"/>
+  <g>${fbSquares.join('')}</g>
+  <rect x="34" y="258" width="${W - 68}" height="34" rx="8" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>
+  <text x="${W / 2}" y="279" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" fill="${pal.secondary}">${esc(arch.feedbackLabel)}</text>
+</svg>`;
+}
+
+// 3. STACK CARD (1280x334)
 async function renderStack(config, mode, embedFontCss) {
   const W = 1280;
   const items = (config.stack || []).slice(0, 16);
@@ -745,30 +937,30 @@ async function renderStack(config, mode, embedFontCss) {
   const gapX = 16;
   const gapY = 16;
   const tileW = (W - padX * 2 - gapX * (cols - 1)) / cols;
-  const tileH = 104;
+  const tileH = 108;
   const topY = 72;
-  const H = topY + rows * tileH + Math.max(0, rows - 1) * gapY + 32;
+  const H = topY + rows * tileH + Math.max(0, rows - 1) * gapY + 30;
   const pal = config.colors[mode];
 
-  const iconColor = mode === 'dark' ? pal.text : pal.text;
-  const accentColor = pal.squares[mode === 'dark' ? 4 : 3];
+  const iconColor = pal.text;
+  const accentColor = pal.accent || pal.squares[3];
 
   const tiles = items.map((item, idx) => {
     const c = idx % cols;
     const r = Math.floor(idx / cols);
     const x = +(padX + c * (tileW + gapX)).toFixed(1);
     const y = +(topY + r * (tileH + gapY)).toFixed(1);
-    const delay = (0.1 + idx * 0.08).toFixed(2);
+    const delay = (0.1 + idx * 0.075).toFixed(2);
     const iconSvg = getSimpleIconMarkup(item.icon, iconColor);
-    const iconSize = 32;
+    const iconSize = 34;
     const ix = +(x + (tileW - iconSize) / 2).toFixed(1);
     const iy = +(y + 20).toFixed(1);
 
     return `<g class="tile" style="animation-delay:${delay}s">
       <rect x="${x}" y="${y}" width="${tileW.toFixed(1)}" height="${tileH}" rx="10" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>
-      <rect x="${(x + tileW - 14).toFixed(1)}" y="${(y + 8).toFixed(1)}" width="6" height="6" rx="1.5" fill="${accentColor}" opacity="0.75"/>
+      <rect x="${(x + tileW - 14).toFixed(1)}" y="${(y + 8).toFixed(1)}" width="6" height="6" rx="1.5" fill="${accentColor}" opacity="0.8"/>
       <svg x="${ix}" y="${iy}" width="${iconSize}" height="${iconSize}" viewBox="0 0 24 24">${iconSvg}</svg>
-      <text x="${(x + tileW / 2).toFixed(1)}" y="${(y + 80).toFixed(1)}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12.5" font-weight="400" fill="${pal.secondary}">${esc(item.name)}</text>
+      <text x="${(x + tileW / 2).toFixed(1)}" y="${(y + 84).toFixed(1)}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13.5" font-weight="400" fill="${pal.secondary}">${esc(item.name)}</text>
     </g>`;
   });
 
@@ -795,10 +987,10 @@ async function renderStack(config, mode, embedFontCss) {
 </svg>`;
 }
 
-// 4. STATS CARD (630x356, half width)
+// 4. STATS CARD (630x364, half width)
 async function renderStats(config, data, mode, embedFontCss) {
   const W = 630;
-  const H = 356;
+  const H = 364;
   const pal = config.colors[mode];
   const s = data.stats;
 
@@ -816,13 +1008,21 @@ async function renderStats(config, data, mode, embedFontCss) {
   const blockH = 14;
   const gap = 3;
   const towerCols = 3;
-  const towerW = towerCols * blockW + (towerCols - 1) * gap; // 48px
-  const baseY = 292;
+  const towerW = towerCols * blockW + (towerCols - 1) * gap;
+  const baseY = 298;
   const colStep = (W - 84 - towerW) / (metrics.length - 1);
 
   const regularBag = ['Sample data'];
   const boldBag = ['$ git stats'];
   const towersSvg = [];
+
+  // Subtle horizontal guide lines
+  const guides = [0, 3, 6, 9]
+    .map((r) => {
+      const gy = baseY - r * (blockH + gap);
+      return `<line x1="30" y1="${gy}" x2="${W - 30}" y2="${gy}" stroke="${pal.border}" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>`;
+    })
+    .join('\n  ');
 
   metrics.forEach((m, mi) => {
     const x0 = +(42 + mi * colStep).toFixed(1);
@@ -835,7 +1035,6 @@ async function renderStats(config, data, mode, embedFontCss) {
         ? 0
         : Math.max(2, Math.min(maxRows, Math.round((Math.log10(m.value + 1) / Math.log10(maxRef + 1)) * maxRows)));
 
-    // Empty baseline row when value is 0
     if (rows === 0) {
       for (let c = 0; c < towerCols; c++) {
         const bx = +(x0 + c * (blockW + gap)).toFixed(1);
@@ -865,10 +1064,10 @@ async function renderStats(config, data, mode, embedFontCss) {
     const numDelay = (0.25 + mi * 0.16 + rows * 0.055).toFixed(2);
 
     towersSvg.push(
-      `<text class="num" x="${(x0 + towerW / 2).toFixed(1)}" y="${topY}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="${pal.text}" style="animation-delay:${numDelay}s">${esc(valStr)}</text>`
+      `<text class="num" x="${(x0 + towerW / 2).toFixed(1)}" y="${topY}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="18" font-weight="700" fill="${pal.text}" style="animation-delay:${numDelay}s">${esc(valStr)}</text>`
     );
     towersSvg.push(
-      `<text x="${(x0 + towerW / 2).toFixed(1)}" y="${baseY + 26}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" fill="${pal.secondary}">${esc(m.label)}</text>`
+      `<text x="${(x0 + towerW / 2).toFixed(1)}" y="${baseY + 28}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" fill="${pal.secondary}">${esc(m.label)}</text>`
     );
   });
 
@@ -900,15 +1099,16 @@ async function renderStats(config, data, mode, embedFontCss) {
   ${cardChrome(W, H, pal)}
   ${terminalTitle(30, 42, 'git stats', pal)}
   ${sampleBadge(W, pal, data.isSample)}
-  <line x1="30" y1="${baseY + 4}" x2="${W - 30}" y2="${baseY + 4}" stroke="${pal.border}" stroke-width="1"/>
+  ${guides}
+  <line x1="30" y1="${baseY + 4}" x2="${W - 30}" y2="${baseY + 4}" stroke="${pal.border}" stroke-width="1.2"/>
   ${towersSvg.join('\n  ')}
 </svg>`;
 }
 
-// 5. LANGUAGES CARD (630x356, half width, 10x10 grid = 100 squares)
+// 5. LANGUAGES CARD (630x364, half width, 10x10 grid = 100 squares)
 async function renderLanguages(config, data, mode, embedFontCss) {
   const W = 630;
-  const H = 356;
+  const H = 364;
   const pal = config.colors[mode];
 
   const rawLangs = (data.languages || []).filter((l) => l.size > 0);
@@ -921,7 +1121,6 @@ async function renderLanguages(config, data, mode, embedFontCss) {
     grouped = top5.map((l) => ({ name: l.name, size: l.size }));
     if (otherBytes > 0) grouped.push({ name: 'Other', size: otherBytes });
 
-    // Largest-remainder rounding so percentages sum to exactly 100
     const exact = grouped.map((g) => (g.size / totalBytes) * 100);
     const floored = exact.map((v) => Math.floor(v));
     let rem = 100 - floored.reduce((a, b) => a + b, 0);
@@ -941,8 +1140,8 @@ async function renderLanguages(config, data, mode, embedFontCss) {
   const slotColors =
     pal.languages ||
     (mode === 'dark'
-      ? ['#66C2FF', '#2F8BFF', '#1967D2', '#154E96', '#133663', '#26374D']
-      : ['#0D3F8C', '#1967D2', '#3B86EB', '#6BA8FA', '#A7CCFC', '#CBD9EA']);
+      ? ['#7DD3FC', '#3898FF', '#1D6CE0', '#174A8C', '#253D63', '#364B6B']
+      : ['#1E3A8A', '#2563EB', '#3B82F6', '#60A5FA', '#93C5FD', '#CBD5E1']);
 
   const cellColors = [];
   grouped.forEach((g, gi) => {
@@ -952,8 +1151,8 @@ async function renderLanguages(config, data, mode, embedFontCss) {
   while (cellColors.length < 100) cellColors.push(pal.squares[0]);
 
   const gX0 = 32;
-  const gY0 = 76;
-  const sq = 22;
+  const gY0 = 78;
+  const sq = 22.5;
   const gap = 3.5;
   const gridSvg = [];
 
@@ -968,9 +1167,9 @@ async function renderLanguages(config, data, mode, embedFontCss) {
     );
   }
 
-  const legX = 316;
-  const legStartY = 98;
-  const legStep = 40;
+  const legX = 322;
+  const legStartY = 102;
+  const legStep = 41;
   const regularBag = ['Sample data'];
   const boldBag = ['$ cloc --languages'];
 
@@ -980,11 +1179,12 @@ async function renderLanguages(config, data, mode, embedFontCss) {
     const nameLabel = truncate(g.name, 14);
     const pctLabel = `${g.pct}%`;
     const delay = (0.2 + gi * 0.14).toFixed(2);
-    regularBag.push(nameLabel, pctLabel);
+    regularBag.push(nameLabel);
+    boldBag.push(pctLabel);
     return `<g class="leg" style="animation-delay:${delay}s">
-      <rect x="${legX}" y="${y - 12}" width="14" height="14" rx="3" fill="${color}"/>
-      <text x="${legX + 24}" y="${y}" font-family="'JetBrains Mono',monospace" font-size="15" fill="${pal.text}">${esc(nameLabel)}</text>
-      <text x="${W - 30}" y="${y}" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="15" fill="${pal.secondary}">${esc(pctLabel)}</text>
+      <rect x="${legX}" y="${y - 13}" width="15" height="15" rx="3.2" fill="${color}"/>
+      <text x="${legX + 25}" y="${y}" font-family="'JetBrains Mono',monospace" font-size="16" fill="${pal.text}">${esc(nameLabel)}</text>
+      <text x="${W - 30}" y="${y}" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="15.5" font-weight="700" fill="${pal.secondary}">${esc(pctLabel)}</text>
     </g>`;
   });
 
@@ -1021,10 +1221,10 @@ async function renderLanguages(config, data, mode, embedFontCss) {
 </svg>`;
 }
 
-// 6. STREAK CARD (1280x316)
+// 6. STREAK CARD (1280x324)
 async function renderStreak(config, data, mode, embedFontCss) {
   const W = 1280;
-  const H = 316;
+  const H = 324;
   const pal = config.colors[mode];
   const cal = data.calendar;
   const weeks = cal.weeks || [];
@@ -1034,9 +1234,8 @@ async function renderStreak(config, data, mode, embedFontCss) {
   const sq = 13.5;
   const pitch = 16.6;
   const longestIndex = new Map((cal.streaks?.longest?.dates || []).map((d, i) => [d, i]));
-  const outlineColor = mode === 'dark' ? pal.text : pal.text;
+  const outlineColor = pal.text;
 
-  // Month labels above week columns
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const monthLabels = [];
   let lastMonth = -1;
@@ -1050,7 +1249,7 @@ async function renderStreak(config, data, mode, embedFontCss) {
       lastLabelCol = wi;
       const mx = +(gX0 + wi * pitch).toFixed(1);
       monthLabels.push(
-        `<text x="${mx}" y="${gY0 - 14}" font-family="'JetBrains Mono',monospace" font-size="12" fill="${pal.secondary}">${months[m]}</text>`
+        `<text x="${mx}" y="${gY0 - 14}" font-family="'JetBrains Mono',monospace" font-size="13" fill="${pal.secondary}">${months[m]}</text>`
       );
     }
   });
@@ -1099,6 +1298,7 @@ async function renderStreak(config, data, mode, embedFontCss) {
 
   const sideX = 958;
   const accentText = pal.squares[mode === 'dark' ? 4 : 3];
+  const teal = pal.teal || accentText;
   const caption = 'Outlined squares = longest streak';
 
   const regularText = [
@@ -1151,28 +1351,28 @@ async function renderStreak(config, data, mode, embedFontCss) {
   <g>${monthLabels.join('')}</g>
   <g>${dayRects.join('')}</g>
   <g>${streakOutlines.join('')}</g>
-  <text x="${gX0}" y="264" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="${pal.secondary}">${esc(caption)}</text>
-  <line x1="932" y1="74" x2="932" y2="282" stroke="${pal.border}" stroke-width="1"/>
+  <text x="${gX0}" y="268" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="${pal.secondary}">${esc(caption)}</text>
+  <line x1="932" y1="74" x2="932" y2="290" stroke="${pal.border}" stroke-width="1"/>
   <g class="stat">
-    <text x="${sideX}" y="94" font-family="'JetBrains Mono',monospace" font-size="13" fill="${pal.secondary}">total contributions</text>
-    <text x="${sideX}" y="124" font-family="'JetBrains Mono',monospace" font-size="24" font-weight="700" fill="${accentText}">${esc(totalStr)}</text>
-    <text x="${sideX}" y="144" font-family="'JetBrains Mono',monospace" font-size="12" fill="${pal.secondary}">${esc(yearRange)}</text>
+    <text x="${sideX}" y="94" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="${pal.secondary}">total contributions</text>
+    <text x="${sideX}" y="126" font-family="'JetBrains Mono',monospace" font-size="27" font-weight="700" fill="${accentText}">${esc(totalStr)}</text>
+    <text x="${sideX}" y="148" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="${pal.muted || pal.secondary}">${esc(yearRange)}</text>
 
-    <text x="${sideX}" y="176" font-family="'JetBrains Mono',monospace" font-size="13" fill="${pal.secondary}">current streak</text>
-    <text x="${sideX}" y="204" font-family="'JetBrains Mono',monospace" font-size="22" font-weight="700" fill="${pal.text}">${esc(curStr)}</text>
-    <text x="${sideX}" y="224" font-family="'JetBrains Mono',monospace" font-size="12" fill="${pal.secondary}">${esc(curRange)}</text>
+    <text x="${sideX}" y="182" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="${pal.secondary}">current streak</text>
+    <text x="${sideX}" y="211" font-family="'JetBrains Mono',monospace" font-size="24" font-weight="700" fill="${teal}">${esc(curStr)}</text>
+    <text x="${sideX}" y="232" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="${pal.muted || pal.secondary}">${esc(curRange)}</text>
 
-    <text x="${sideX}" y="256" font-family="'JetBrains Mono',monospace" font-size="13" fill="${pal.secondary}">longest streak</text>
-    <text x="${sideX}" y="284" font-family="'JetBrains Mono',monospace" font-size="22" font-weight="700" fill="${accentText}">${esc(bestStr)}</text>
-    <text x="${sideX}" y="302" font-family="'JetBrains Mono',monospace" font-size="12" fill="${pal.secondary}">${esc(bestRange)}</text>
+    <text x="${sideX}" y="264" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="${pal.secondary}">longest streak</text>
+    <text x="${sideX}" y="292" font-family="'JetBrains Mono',monospace" font-size="24" font-weight="700" fill="${accentText}">${esc(bestStr)}</text>
+    <text x="${sideX}" y="311" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="${pal.muted || pal.secondary}">${esc(bestRange)}</text>
   </g>
 </svg>`;
 }
 
-// 7a. PROJECTS HEADING CARD (1280x72)
+// 7a. PROJECTS HEADING CARD (1280x74)
 async function renderProjectsHeader(config, mode, embedFontCss) {
   const W = 1280;
-  const H = 72;
+  const H = 74;
   const pal = config.colors[mode];
   const rand = mulberry32(7711);
 
@@ -1185,7 +1385,7 @@ async function renderProjectsHeader(config, mode, embedFontCss) {
     const lvl = 1 + Math.floor(rand() * 4);
     const delay = (0.08 + i * 0.045).toFixed(2);
     squares.push(
-      `<rect class="psq" x="${startX + i * pitch}" y="30" width="${sq}" height="${sq}" rx="2.5" fill="${pal.squares[lvl]}" style="animation-delay:${delay}s"/>`
+      `<rect class="psq" x="${startX + i * pitch}" y="31" width="${sq}" height="${sq}" rx="2.5" fill="${pal.squares[lvl]}" style="animation-delay:${delay}s"/>`
     );
   }
 
@@ -1207,43 +1407,53 @@ async function renderProjectsHeader(config, mode, embedFontCss) {
     }
   </style>
   ${cardChrome(W, H, pal)}
-  ${terminalTitle(34, 42, 'ls projects/', pal)}
+  ${terminalTitle(34, 43, 'ls projects/', pal)}
   ${squares.join('\n  ')}
 </svg>`;
 }
 
-// 7b. INDIVIDUAL PROJECT CARD (630x192, half width)
-async function renderProjectCard(config, project, index, mode, embedFontCss) {
+// 7b. INDIVIDUAL PROJECT CARD (630x208, half width, with live GitHub stars & pushed date)
+async function renderProjectCard(config, data, project, index, mode, embedFontCss) {
   const W = 630;
-  const H = 192;
+  const H = 208;
   const pal = config.colors[mode];
-  const accent = pal.squares[mode === 'dark' ? 4 : 3];
+  const accent = pal.accent || pal.squares[3];
+  const meta = project.repo ? data.repoMeta?.[project.repo] : null;
 
-  const descLines = wrapText(project.description || '', 54, 2);
+  const descLines = wrapText(project.description || '', 50, 2);
   const tags = (project.tags || []).slice(0, 3);
   const tagEls = [];
   let tx = 28;
-  const tagY = 124;
+  const tagY = 132;
 
   for (const t of tags) {
-    const tw = Math.max(54, t.length * 8.2 + 22);
+    const tw = Math.max(58, t.length * 8.4 + 24);
     tagEls.push(
       `<g>
-        <rect x="${tx}" y="${tagY}" width="${tw.toFixed(1)}" height="24" rx="5" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>
-        <text x="${(tx + tw / 2).toFixed(1)}" y="${tagY + 16}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="${pal.secondary}">${esc(t)}</text>
+        <rect x="${tx}" y="${tagY}" width="${tw.toFixed(1)}" height="26" rx="6" fill="${pal.tile}" stroke="${pal.border}" stroke-width="1"/>
+        <text x="${(tx + tw / 2).toFixed(1)}" y="${tagY + 17}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" fill="${pal.secondary}">${esc(t)}</text>
       </g>`
     );
     tx += tw + 10;
   }
 
-  // Subtle decorative 4-square pixel strip in top right
   const strip = [0, 1, 2, 3].map((i) => {
     const sx = W - 28 - (4 - i) * 12;
     const d = (0.12 + index * 0.14 + i * 0.06).toFixed(2);
-    return `<rect class="pip" x="${sx}" y="27" width="8" height="8" rx="2" fill="${pal.squares[i + 1]}" style="animation-delay:${d}s"/>`;
+    return `<rect class="pip" x="${sx}" y="28" width="8" height="8" rx="2" fill="${pal.squares[i + 1]}" style="animation-delay:${d}s"/>`;
   });
 
-  const regularText = [...descLines, ...tags, project.language || ''].join('');
+  // Live metadata footer (stars + last pushed month when fetched from GitHub)
+  const metaParts = [];
+  if (meta && typeof meta.stars === 'number' && meta.stars > 0) {
+    metaParts.push(`${meta.stars} ${meta.stars === 1 ? 'star' : 'stars'}`);
+  }
+  if (meta?.pushedAt) {
+    metaParts.push(`Updated ${formatMonthYear(meta.pushedAt)}`);
+  }
+  const liveMetaStr = metaParts.join(' · ');
+
+  const regularText = [...descLines, ...tags, project.language || '', liveMetaStr].join('');
   const boldText = project.name || '';
   const fontCss = await embedFontCss(regularText, boldText);
   const cardDelay = (0.1 + index * 0.14).toFixed(2);
@@ -1273,34 +1483,39 @@ async function renderProjectCard(config, project, index, mode, embedFontCss) {
   </style>
   ${cardChrome(W, H, pal)}
   <g class="body" style="animation-delay:${cardDelay}s">
-    <rect x="28" y="28" width="11" height="11" rx="2.5" fill="${accent}"/>
-    <text x="48" y="39" font-family="'JetBrains Mono',monospace" font-size="18" font-weight="700" fill="${pal.text}">${esc(truncate(project.name, 34))}</text>
+    <rect x="28" y="28" width="11" height="11" rx="2.6" fill="${accent}"/>
+    <text x="48" y="40" font-family="'JetBrains Mono',monospace" font-size="19" font-weight="700" fill="${pal.text}">${esc(truncate(project.name, 30))}</text>
     ${descLines
       .map(
         (line, i) =>
-          `<text x="28" y="${74 + i * 22}" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="${pal.secondary}">${esc(line)}</text>`
+          `<text x="28" y="${78 + i * 24}" font-family="'JetBrains Mono',monospace" font-size="14.5" fill="${pal.secondary}">${esc(line)}</text>`
       )
       .join('\n    ')}
     ${tagEls.join('\n    ')}
-    <circle cx="33" cy="168" r="4.5" fill="${project.languageColor || accent}"/>
-    <text x="46" y="172" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="${pal.secondary}">${esc(project.language || 'Code')}</text>
-    <path d="M593 171L601 163M601 163H595M601 163V169" fill="none" stroke="${pal.secondary}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33" cy="182" r="4.8" fill="${project.languageColor || accent}"/>
+    <text x="47" y="186" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="${pal.secondary}">${esc(project.language || 'Code')}</text>
+    ${
+      liveMetaStr
+        ? `<text x="580" y="186" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="${pal.muted || pal.secondary}">${esc(liveMetaStr)}</text>`
+        : ''
+    }
+    <path d="M593 185L601 177M601 177H595M601 177V183" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   ${strip.join('\n  ')}
 </svg>`;
 }
 
-// 8. LINK BUTTON CARD (296x70, width 23% in README)
+// 8. LINK BUTTON CARD (296x74, width 23% in README)
 async function renderLinkCard(config, link, index, mode, embedFontCss) {
   const W = 296;
-  const H = 70;
+  const H = 74;
   const pal = config.colors[mode];
-  const accent = pal.squares[mode === 'dark' ? 4 : 3];
+  const accent = pal.accent || pal.squares[3];
   const iconSvg = getSimpleIconMarkup(link.icon, accent);
 
   const label = link.label || '';
-  const iconSize = 22;
-  const estTextW = label.length * 10.2;
+  const iconSize = 23;
+  const estTextW = label.length * 10.6;
   const gap = 12;
   const totalW = iconSize + gap + estTextW;
   const startX = (W - totalW) / 2;
@@ -1326,22 +1541,22 @@ async function renderLinkCard(config, link, index, mode, embedFontCss) {
   ${cardChrome(W, H, pal)}
   <g class="btn" style="animation-delay:${delay}s">
     <svg x="${startX.toFixed(1)}" y="${(H - iconSize) / 2}" width="${iconSize}" height="${iconSize}" viewBox="0 0 24 24">${iconSvg}</svg>
-    <text x="${(startX + iconSize + gap).toFixed(1)}" y="41" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="${pal.text}">${esc(label)}</text>
+    <text x="${(startX + iconSize + gap).toFixed(1)}" y="43" font-family="'JetBrains Mono',monospace" font-size="17" font-weight="700" fill="${pal.text}">${esc(label)}</text>
   </g>
 </svg>`;
 }
 
-// 9. FOOTER CARD (1280x118)
+// 9. FOOTER CARD (1280x122)
 async function renderFooter(config, mode, embedFontCss) {
   const W = 1280;
-  const H = 118;
+  const H = 122;
   const pal = config.colors[mode];
 
   const count = 73;
   const sq = 13;
   const pitch = 16.6;
   const x0 = 34;
-  const barY = 55;
+  const barY = 56;
 
   const track = [];
   const fills = [];
@@ -1381,10 +1596,10 @@ async function renderFooter(config, mode, embedFontCss) {
     }
   </style>
   ${cardChrome(W, H, pal)}
-  ${terminalTitle(34, 38, 'git push origin main', pal)}
+  ${terminalTitle(34, 39, 'git push origin main', pal)}
   <g>${track.join('')}</g>
   <g>${fills.join('')}</g>
-  <text class="done" x="34" y="96" font-family="'JetBrains Mono',monospace" font-size="14" fill="${pal.secondary}">${esc(doneText)}</text>
+  <text class="done" x="34" y="100" font-family="'JetBrains Mono',monospace" font-size="14.5" fill="${pal.secondary}">${esc(doneText)}</text>
 </svg>`;
 }
 
@@ -1422,12 +1637,14 @@ function validateSvg(name, svg) {
   }
 }
 
-function pictureTag(baseName, alt, width, hashes) {
+function pictureTag(config, baseName, alt, width, hashes) {
+  // Using raw.githubusercontent.com with content-hash query ensures GitHub Camo refreshes immediately on every update
+  const base = `https://raw.githubusercontent.com/${config.username}/${config.username}/main/profile/cards`;
   const dv = hashes.get(`${baseName}-dark.svg`) || '';
   const lv = hashes.get(`${baseName}-light.svg`) || '';
   const dq = dv ? `?v=${dv}` : '';
   const lq = lv ? `?v=${lv}` : '';
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/${baseName}-dark.svg${dq}"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/${baseName}-light.svg${lq}"><img alt="${esc(alt)}" src="./profile/cards/${baseName}-dark.svg${dq}" width="${width}"></picture>`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${base}/${baseName}-dark.svg${dq}"><source media="(prefers-color-scheme: light)" srcset="${base}/${baseName}-light.svg${lq}"><img alt="${esc(alt)}" src="${base}/${baseName}-dark.svg${dq}" width="${width}"></picture>`;
 }
 
 function buildReadme(config, hashes) {
@@ -1436,51 +1653,60 @@ function buildReadme(config, hashes) {
 
   const lines = [
     `<p align="center">`,
-    `  ${pictureTag('header', `${config.headerName} — ${config.role}`, '100%', hashes)}`,
+    `  ${pictureTag(config, 'header', `${config.headerName} — ${config.role}`, '100%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('about', `About ${config.username} git commit log`, '100%', hashes)}`,
+    `  ${pictureTag(config, 'highlights', `Engineering highlights of ${config.username}`, '100%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('stack', `Tech stack of ${config.username}`, '100%', hashes)}`,
+    `  ${pictureTag(config, 'about', `About ${config.username} git commit log`, '100%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('stats', `GitHub statistics of ${config.username}`, '49%', hashes)}`,
-    `  ${pictureTag('languages', `Top programming languages of ${config.username}`, '49%', hashes)}`,
+    `  ${pictureTag(config, 'architecture', `AMR_OMNI_2027 robotics system architecture pipeline`, '100%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('streak', `GitHub contribution calendar and streak of ${config.username}`, '100%', hashes)}`,
+    `  ${pictureTag(config, 'stack', `Tech stack of ${config.username}`, '100%', hashes)}`,
     `</p>`,
     ``,
     `<p align="center">`,
-    `  ${pictureTag('projects-header', `Projects by ${config.username}`, '100%', hashes)}`,
+    `  ${pictureTag(config, 'projects-header', `Projects by ${config.username}`, '100%', hashes)}`,
     `</p>`,
     ``,
   ];
 
-  // Projects in pairs of 49% wrapped in links
+  // Featured projects placed prominently before raw metrics for recruiters
   for (let i = 0; i < projects.length; i += 2) {
     lines.push(`<p align="center">`);
     for (let j = i; j < Math.min(i + 2, projects.length); j++) {
       const p = projects[j];
       lines.push(
-        `  <a href="${esc(p.url)}">${pictureTag(`project-${j + 1}`, `${p.name} — ${p.description}`, '49%', hashes)}</a>`
+        `  <a href="${esc(p.url)}">${pictureTag(config, `project-${j + 1}`, `${p.name} — ${p.description}`, '49%', hashes)}</a>`
       );
     }
     lines.push(`</p>`);
     lines.push(``);
   }
 
-  // Links row at 23% each wrapped in links
+  lines.push(`<p align="center">`);
+  lines.push(`  ${pictureTag(config, 'stats', `GitHub statistics of ${config.username}`, '49%', hashes)}`);
+  lines.push(`  ${pictureTag(config, 'languages', `Top programming languages of ${config.username}`, '49%', hashes)}`);
+  lines.push(`</p>`);
+  lines.push(``);
+
+  lines.push(`<p align="center">`);
+  lines.push(`  ${pictureTag(config, 'streak', `GitHub contribution calendar and streak of ${config.username}`, '100%', hashes)}`);
+  lines.push(`</p>`);
+  lines.push(``);
+
   if (links.length > 0) {
     lines.push(`<p align="center">`);
     links.forEach((l, i) => {
       lines.push(
-        `  <a href="${esc(l.url)}">${pictureTag(`link-${i + 1}`, `${l.label} — ${config.username}`, '23%', hashes)}</a>`
+        `  <a href="${esc(l.url)}">${pictureTag(config, `link-${i + 1}`, `${l.label} — ${config.username}`, '23%', hashes)}</a>`
       );
     });
     lines.push(`</p>`);
@@ -1488,7 +1714,7 @@ function buildReadme(config, hashes) {
   }
 
   lines.push(`<p align="center">`);
-  lines.push(`  ${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%', hashes)}`);
+  lines.push(`  ${pictureTag(config, 'footer', 'git push origin main — Everything up-to-date', '100%', hashes)}`);
   lines.push(`</p>`);
   lines.push(``);
 
@@ -1514,14 +1740,16 @@ async function main() {
   const jobs = [];
   for (const mode of ['light', 'dark']) {
     jobs.push(['header', mode, () => renderHeader(config, mode, mosaic, embedFontCss)]);
+    jobs.push(['highlights', mode, () => renderHighlights(config, mode, embedFontCss)]);
     jobs.push(['about', mode, () => renderAbout(config, mode, embedFontCss)]);
+    jobs.push(['architecture', mode, () => renderArchitecture(config, mode, embedFontCss)]);
     jobs.push(['stack', mode, () => renderStack(config, mode, embedFontCss)]);
     jobs.push(['stats', mode, () => renderStats(config, data, mode, embedFontCss)]);
     jobs.push(['languages', mode, () => renderLanguages(config, data, mode, embedFontCss)]);
     jobs.push(['streak', mode, () => renderStreak(config, data, mode, embedFontCss)]);
     jobs.push(['projects-header', mode, () => renderProjectsHeader(config, mode, embedFontCss)]);
     (config.projects || []).slice(0, 4).forEach((p, i) => {
-      jobs.push([`project-${i + 1}`, mode, () => renderProjectCard(config, p, i, mode, embedFontCss)]);
+      jobs.push([`project-${i + 1}`, mode, () => renderProjectCard(config, data, p, i, mode, embedFontCss)]);
     });
     (config.links || []).slice(0, 4).forEach((l, i) => {
       jobs.push([`link-${i + 1}`, mode, () => renderLinkCard(config, l, i, mode, embedFontCss)]);

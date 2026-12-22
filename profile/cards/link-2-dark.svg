@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="296" height="70" viewBox="0 0 296 70" role="img" aria-label="Portfolio link">
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="74" viewBox="0 0 296 74" role="img" aria-label="Portfolio link">
   <style>
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,d09GMgABAAAAAAQEABAAAAAACAAAAAOpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxaBmA/U1RBVEwAbBEICoQcgz8LGgABNgIkAzAEIAWEJgcgDAcbbwbIPgxwQzYPoDWEpvWUPGJCKGZRWm63sh08v/Ljnrng/2s/9Ny3n/cHAFUcKVTMKhJ4PFkquMqqCgVoRHVZdirJBf5nf+8d5LefZA36Vht4+pwcEpmUVuLGA3A/e8sEicLZxmvd7poOO3T6Rc6PTg81WitpouxseQ8WYEBZEGAAUu3abjqEbBB1a6nXuiR1IWtiVAIjVDhu5svnPyxAfyTF5sv/wjIrLtVf+n+xlsOAB2P8llq0FSrdntItQCGvDUunCAUzAcnENOKYYeyCF3g1AjkAMI6IOI6EUnwPZOoNqxhP9XaoFwAeADrkHlKVn0cOZ3MJaAVaXdYh0IgHhAmTdHgyH4N6IIwAIIlEbPPtQXgt/JEQFvg1wGQ0X1uooWFgSNn68jeZGALwnGa5yO29wv2oqxkq7n4Da9tn0KyGSMJAuUrQrvJmJ5SrALYvZ2MVRUi5ao5YqBgABAyguH0E2wT2BsCAA+WqCJSrtgYo1a6KaWYWEBaTlJH7h6rq/0mO1pQvKRIY3fVPEYAcQDUgA8+AV0WUg5zRP8OYnUhAubQ8KyotrCxr9qG/updz1Swzl8WPu9hM8C6TV5t4sqCCCIa9GvwFhqWC4D1VBufde7akoafLFjFSx4pppOMvJ5wvCT2+v2iLQNYUstzl9JCXX7j0XDy7wZNlH+QZOudt+n97yOItyGV8f5SlKfRvXet/t7+e4adUumw+7TAdJW7/Z1W/Z3ML/fnL6KX54v4Ei8GMI5gZ1w/Hgh5FjZ6fAZcc2aazZ6SbUpsJ0JUqf46XbDH+kTFqgL7Z9VMpecYmLp1qF8JjJo/zWKPHH59Fr1QYYTJFw3BDaOZ2Gdq3z+LwdP/mKaLtnAG3aF/Vxq/awcusTTWI+HK2sBvAFLCOKzWuqQDWC/YfH74l6v+fOPcL8GW/aLD79+nP8QHbjPwmEQMg/Gi/bXZw9yVdVLDTeXiNV8IApq4eQ1BiCrhvAuAzArmnJF4SLbWfY8C7xFE0BT7yMyOp90Em8ZGcPusU6DRDoVpKTaQdSkuQq6SIxEcqIpf9RsU0ggVJcbMSNHJmxYTNc/ELCwrJ0fLLkcqYFZaQZZCUkEQglRSzwMkvIyssKQFBRURFQZnoQziL2Ib2HI+WFG9DC259+WqZpJSyzFWMB3ORvQDCXoG/jQNOMstIivCbnzpJIi8nJCkzyIVeMpCTwmO4SEiCwjrflzeHaF5SHMnolHTFFEYVW9lDqACpfOsePrgBAAA=') format('woff2');}
     .btn { transform-box: fill-box; transform-origin: center; animation: btn-in 12s cubic-bezier(.22,1,.36,1) infinite both; }
@@ -13,9 +13,9 @@
       .btn { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="295" height="69" rx="16" fill="#090E18" stroke="#1B2A42" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="295" height="73" rx="16" fill="#0E1523" stroke="#22324B" stroke-width="1.2"/>
   <g class="btn" style="animation-delay:0.24s">
-    <svg x="85.1" y="24" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#66C2FF" stroke-width="1.9"/><path d="M2.8 12H21.2M12 2.8C14.7 5.4 16 8.6 16 12C16 15.4 14.7 18.6 12 21.2C9.3 18.6 8 15.4 8 12C8 8.6 9.3 5.4 12 2.8Z" fill="none" stroke="#66C2FF" stroke-width="1.7"/></svg>
-    <text x="119.1" y="41" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#EEF6FF">Portfolio</text>
+    <svg x="82.8" y="25.5" width="23" height="23" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="#3898FF" stroke-width="1.9"/><path d="M2.8 12H21.2M12 2.8C14.7 5.4 16 8.6 16 12C16 15.4 14.7 18.6 12 21.2C9.3 18.6 8 15.4 8 12C8 8.6 9.3 5.4 12 2.8Z" fill="none" stroke="#3898FF" stroke-width="1.7"/></svg>
+    <text x="117.8" y="43" font-family="'JetBrains Mono',monospace" font-size="17" font-weight="700" fill="#F1F6FC">Portfolio</text>
   </g>
 </svg>

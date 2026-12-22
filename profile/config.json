@@ -3,6 +3,7 @@
   "headerName": "DO QUANG",
   "role": "Robotics & Embodied AI Engineer building ROS 2 autonomous systems",
   "location": "Ha Noi, Viet Nam",
+  "status": "AMR Project Lead @ UTC  |  ROS 2 & Embedded AI  |  Open to R&D / Internships",
   "avatar": {
     "file": "profile/avatar.jpg",
     "crop": {
@@ -14,24 +15,87 @@
     "bgThreshold": 44,
     "removeCircularBorder": true
   },
+  "highlights": [
+    {
+      "kicker": "LEADERSHIP",
+      "title": "AMR Project Lead",
+      "detail": "4-wheel X-Drive holonomic robot",
+      "meta": "ROS 2 Jazzy · STM32 · micro-ROS"
+    },
+    {
+      "kicker": "TRAINING",
+      "title": "Samsung SIC 2026",
+      "detail": "IoT & Computer Vision trainee",
+      "meta": "YOLOv8 · OpenCV · Embedded Edge"
+    },
+    {
+      "kicker": "COMMUNITY",
+      "title": "SFIT IoT Board",
+      "detail": "University of Transport & Comm.",
+      "meta": "5-year Robotics & AI Program"
+    },
+    {
+      "kicker": "RESEARCH FOCUS",
+      "title": "Embodied AI / VLN",
+      "detail": "Vision-Language Nav & Control",
+      "meta": "SLAM · EKF · Mobile Manipulation"
+    }
+  ],
   "about": [
     {
-      "message": "build: omni-drive X-Drive AMR on ROS 2 Jazzy & STM32",
+      "message": "build: omni-drive X-Drive AMR on ROS 2 Jazzy & STM32F407",
       "date": "today"
     },
     {
-      "message": "learn: VLN, embodied AI & real-time DDS perception",
+      "message": "learn: VLN, embodied AI & real-time DDS sensor fusion",
       "date": "this week"
     },
     {
-      "message": "ship: CodeCoach v2 Socratic AI tutor & MCP server",
+      "message": "ship: CodeCoach v2 Socratic AI tutor & multi-IDE MCP server",
       "date": "last month"
     },
     {
-      "message": "init: joined GitHub & started Robotics at UTC",
+      "message": "init: joined GitHub & started Robotics & AI at UTC",
       "date": "2024"
     }
   ],
+  "architecture": {
+    "command": "ros2 launch amr_omni_2027 system_pipeline",
+    "badge": "LIVE SYSTEM STACK",
+    "nodes": [
+      {
+        "layer": "PERCEPTION",
+        "title": "LiDAR + BNO085",
+        "sub": "Hokuyo · SPI IMU"
+      },
+      {
+        "layer": "LOCALIZATION",
+        "title": "SLAM + EKF",
+        "sub": "map -> odom TF"
+      },
+      {
+        "layer": "PLANNING",
+        "title": "Nav2 Stack",
+        "sub": "Orange Pi 5 · ROS 2"
+      },
+      {
+        "layer": "TRANSPORT",
+        "title": "micro-ROS",
+        "sub": "DDS-XRCE / USB"
+      },
+      {
+        "layer": "CONTROL",
+        "title": "STM32F407",
+        "sub": "X-Drive IK · PI+AW"
+      },
+      {
+        "layer": "ACTUATION",
+        "title": "4x Omni Base",
+        "sub": "PWM · Encoders"
+      }
+    ],
+    "feedbackLabel": "Closed-Loop Feedback: 4x Wheel Encoders -> 1D Kalman Filter -> Forward Kinematics + BNO085 Heading -> EKF & PI Loop"
+  },
   "stack": [
     { "name": "C++", "icon": "cplusplus" },
     { "name": "C", "icon": "c" },
@@ -53,35 +117,39 @@
   "projects": [
     {
       "name": "CodeCoach",
+      "repo": "QuangHack-bit/CodeCoach",
       "url": "https://github.com/QuangHack-bit/CodeCoach",
-      "description": "Strict Senior Socratic coding tutor with MCP server and multi-IDE rule compiler.",
+      "description": "Strict Senior Socratic AI coding tutor with MCP server and multi-IDE rule compiler.",
       "language": "Python",
-      "languageColor": "#3572A5",
-      "tags": ["MCP", "AI Tutor", "Multi-IDE"]
+      "languageColor": "#3B82F6",
+      "tags": ["MCP Server", "AI Tutor", "Multi-IDE"]
     },
     {
       "name": "Amr_omni_ver_2",
+      "repo": "QuangHack-bit/Amr_omni_ver_2",
       "url": "https://github.com/QuangHack-bit/Amr_omni_ver_2",
       "description": "Four-wheel X-Drive holonomic AMR workspace with bringup, hardware and ROS 2 nodes.",
       "language": "Python",
-      "languageColor": "#3572A5",
+      "languageColor": "#3B82F6",
       "tags": ["ROS 2", "AMR", "X-Drive"]
     },
     {
       "name": "amr_ros2_jazzy_ver_1-",
+      "repo": "QuangHack-bit/amr_ros2_jazzy_ver_1-",
       "url": "https://github.com/QuangHack-bit/amr_ros2_jazzy_ver_1-",
       "description": "ROS 2 Jazzy autonomous mobile robot stack with URDF description and costmap converter.",
       "language": "C++",
-      "languageColor": "#f34b7d",
+      "languageColor": "#38BDF8",
       "tags": ["ROS 2 Jazzy", "Nav2", "C++"]
     },
     {
-      "name": "Mo-phong-ARM-Rviz2.github.io",
-      "url": "https://github.com/QuangHack-bit/Mo-phong-ARM-Rviz2.github.io",
-      "description": "KUKA 6-DOF robotic arm motion planning and simulation guide with MoveIt 2 and RViz2.",
-      "language": "Markdown",
-      "languageColor": "#083fa1",
-      "tags": ["MoveIt 2", "RViz2", "KUKA"]
+      "name": "fix_bug_truot_banh.io",
+      "repo": "QuangHack-bit/fix_bug_truot_banh.io",
+      "url": "https://github.com/QuangHack-bit/fix_bug_truot_banh.io",
+      "description": "4-layer ROS 2, Gazebo, IMU quaternion, LiDAR and SLAM Toolbox debugging postmortem.",
+      "language": "Robotics Log",
+      "languageColor": "#2DD4BF",
+      "tags": ["SLAM", "Gazebo", "IMU / TF"]
     }
   ],
   "links": [
@@ -108,43 +176,49 @@
   ],
   "colors": {
     "light": {
-      "card": "#F2F7FD",
-      "border": "#D2E2F5",
-      "tile": "#E6F0FB",
-      "text": "#0B1A30",
-      "secondary": "#4E6788",
-      "sweep": "#66C2FF",
-      "squares": ["#DFECFA", "#B3D4FC", "#6BA8FA", "#1967D2", "#0D3F8C"],
-      "languages": ["#0D3F8C", "#1967D2", "#3B86EB", "#6BA8FA", "#A7CCFC", "#CBD9EA"],
+      "card": "#F8FBFF",
+      "border": "#D4E2F4",
+      "tile": "#EDF4FC",
+      "text": "#0F172A",
+      "secondary": "#475569",
+      "muted": "#64748B",
+      "accent": "#2563EB",
+      "teal": "#0D9488",
+      "sweep": "#60A5FA",
+      "squares": ["#E6EFFA", "#BAE0FD", "#60A5FA", "#2563EB", "#1E3A8A"],
+      "languages": ["#1E3A8A", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#CBD5E1"],
       "portrait": [
-        "#DFECFA",
-        "#CFE3FB",
-        "#B3D4FC",
-        "#8BBDFB",
-        "#6BA8FA",
-        "#3B86EB",
-        "#1967D2",
-        "#0D3F8C"
+        "#E6EFFA",
+        "#D3E7FC",
+        "#B2D7FB",
+        "#83BCFA",
+        "#4E9BF5",
+        "#2563EB",
+        "#1D4ED8",
+        "#172554"
       ]
     },
     "dark": {
-      "card": "#090E18",
-      "border": "#1B2A42",
-      "tile": "#10192B",
-      "text": "#EEF6FF",
-      "secondary": "#8AA4C8",
-      "sweep": "#D6EEFF",
-      "squares": ["#111D30", "#133B6E", "#1967D2", "#2F8BFF", "#66C2FF"],
-      "languages": ["#66C2FF", "#2F8BFF", "#1967D2", "#154E96", "#133663", "#26374D"],
+      "card": "#0E1523",
+      "border": "#22324B",
+      "tile": "#152036",
+      "text": "#F1F6FC",
+      "secondary": "#A3B7D1",
+      "muted": "#7D95B5",
+      "accent": "#3898FF",
+      "teal": "#2DD4BF",
+      "sweep": "#E0F2FE",
+      "squares": ["#162238", "#17427A", "#1D6CE0", "#3898FF", "#7DD3FC"],
+      "languages": ["#7DD3FC", "#3898FF", "#1D6CE0", "#174A8C", "#253D63", "#364B6B"],
       "portrait": [
-        "#111D30",
-        "#0E2547",
-        "#133B6E",
-        "#17529E",
-        "#1967D2",
-        "#2F8BFF",
-        "#5CB3FF",
-        "#96D6FF"
+        "#162238",
+        "#132B52",
+        "#16407A",
+        "#1A5AA8",
+        "#2578DB",
+        "#3FA3FF",
+        "#73C6FF",
+        "#BAE6FD"
       ]
     }
   }

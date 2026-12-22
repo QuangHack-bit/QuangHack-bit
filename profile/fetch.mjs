@@ -36,7 +36,6 @@ async function graphql(token, query, variables) {
 }
 
 function computeStreaks(days) {
-  // Longest streak across the calendar window
   let bestLen = 0;
   let bestStart = null;
   let bestEnd = null;
@@ -58,7 +57,6 @@ function computeStreaks(days) {
     }
   }
 
-  // Current streak ending today (or yesterday if today has 0 so far)
   let curLen = 0;
   let curStart = null;
   let curEnd = null;
@@ -132,7 +130,7 @@ async function main() {
   const user = coreData.user;
   if (!user) throw new Error(`GitHub user "${login}" not found`);
 
-  // 2. All-time commit contributions across all contribution years (including restricted/private if public on profile)
+  // 2. All-time commit contributions across all contribution years
   const years = user.contributionsCollection.contributionYears || [];
   let totalCommits =
     (user.contributionsCollection.totalCommitContributions || 0) +
@@ -155,7 +153,7 @@ async function main() {
     totalCommits = Math.max(totalCommits, summed);
   }
 
-  // 3. Paginate public owned repositories for repo count, stars, and language sizes
+  // 3. Paginate public owned repositories for repo count, stars, language sizes, and per-repo metadata
   const repoQuery = `
     query($login: String!, $cursor: String) {
       user(login: $login) {
@@ -163,8 +161,13 @@ async function main() {
           totalCount
           pageInfo { hasNextPage endCursor }
           nodes {
+            name
+            nameWithOwner
             isFork
             stargazerCount
+            forkCount
+            pushedAt
+            primaryLanguage { name color }
             languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
               edges {
                 size
@@ -182,6 +185,7 @@ async function main() {
   let totalRepos = 0;
   let totalStars = 0;
   const langBytes = new Map();
+  const repoMeta = {};
 
   while (hasNextPage) {
     const repoData = await graphql(token, repoQuery, { login, cursor });
@@ -189,10 +193,17 @@ async function main() {
     totalRepos = repos.totalCount;
     for (const node of repos.nodes || []) {
       totalStars += node.stargazerCount || 0;
+      repoMeta[node.nameWithOwner] = {
+        stars: node.stargazerCount || 0,
+        forks: node.forkCount || 0,
+        pushedAt: node.pushedAt || null,
+        language: node.primaryLanguage?.name || null,
+        languageColor: node.primaryLanguage?.color || null,
+      };
       if (node.isFork) continue;
       for (const edge of node.languages?.edges || []) {
         const name = edge.node.name;
-        const prev = langBytes.get(name) || { name, size: 0, color: edge.node.color || '#E1141A' };
+        const prev = langBytes.get(name) || { name, size: 0, color: edge.node.color || '#2563EB' };
         prev.size += edge.size || 0;
         langBytes.set(name, prev);
       }
@@ -227,6 +238,7 @@ async function main() {
       repos: totalRepos,
       followers: user.followers.totalCount,
     },
+    repoMeta,
     languages,
     calendar: {
       totalContributions: user.contributionsCollection.contributionCalendar.totalContributions,

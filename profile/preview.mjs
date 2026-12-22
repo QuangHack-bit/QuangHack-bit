@@ -16,13 +16,10 @@ function buildPreviewHtml(config) {
     <div class="gh-readme gh-${mode}">
       <div class="gh-bar"><span>${config.username} / README.md</span><span class="badge">${mode.toUpperCase()}</span></div>
       <div class="row"><img src="/profile/cards/header-${mode}.svg" width="100%" alt="Header"></div>
+      <div class="row"><img src="/profile/cards/highlights-${mode}.svg" width="100%" alt="Highlights"></div>
       <div class="row"><img src="/profile/cards/about-${mode}.svg" width="100%" alt="About"></div>
+      <div class="row"><img src="/profile/cards/architecture-${mode}.svg" width="100%" alt="Architecture"></div>
       <div class="row"><img src="/profile/cards/stack-${mode}.svg" width="100%" alt="Stack"></div>
-      <div class="row pair">
-        <img src="/profile/cards/stats-${mode}.svg" width="49%" alt="Stats">
-        <img src="/profile/cards/languages-${mode}.svg" width="49%" alt="Languages">
-      </div>
-      <div class="row"><img src="/profile/cards/streak-${mode}.svg" width="100%" alt="Streak"></div>
       <div class="row"><img src="/profile/cards/projects-header-${mode}.svg" width="100%" alt="Projects"></div>
       <div class="row pair">
         ${projects
@@ -36,6 +33,11 @@ function buildPreviewHtml(config) {
           .map((p, i) => `<a href="${p.url}" target="_blank" rel="noreferrer"><img src="/profile/cards/project-${i + 3}-${mode}.svg" alt="${p.name}"></a>`)
           .join('')}
       </div>
+      <div class="row pair">
+        <img src="/profile/cards/stats-${mode}.svg" width="49%" alt="Stats">
+        <img src="/profile/cards/languages-${mode}.svg" width="49%" alt="Languages">
+      </div>
+      <div class="row"><img src="/profile/cards/streak-${mode}.svg" width="100%" alt="Streak"></div>
       <div class="row links">
         ${links
           .map((l, i) => `<a href="${l.url}" target="_blank" rel="noreferrer"><img src="/profile/cards/link-${i + 1}-${mode}.svg" alt="${l.label}"></a>`)
@@ -58,7 +60,8 @@ function buildPreviewHtml(config) {
     .btns { display: flex; gap: 8px; }
     button { border: 1px solid #30363d; background: #161b22; color: #e6edf3; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
     body.light button { background: #f6f8fa; color: #1f2328; border-color: #d0d7de; }
-    button.active { border-color: #1967D2; color: #66C2FF; }
+    button.active { border-color: #2563EB; color: #7DD3FC; }
+    body.light button.active { border-color: #2563EB; color: #2563EB; }
     .wrap { display: flex; flex-direction: column; gap: 32px; align-items: center; }
     .gh-readme { width: 100%; max-width: 896px; border-radius: 8px; padding: 24px; border: 1px solid #30363d; }
     .gh-dark { background: #0d1117; border-color: #30363d; }
