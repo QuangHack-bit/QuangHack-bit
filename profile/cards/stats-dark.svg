@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="356" viewBox="0 0 630 356" role="img" aria-label="GitHub statistics for QuangHack-bit">
+  <style>
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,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') format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,d09GMgABAAAAAAXsABAAAAAACtgAAAWQAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVEwAbBEIColgiBALJAABNgIkA0QEIAWEJgcgDAcbzghRlFFOGNkXB5ncO4swDoSFFHZtVL4RdDpo/AZX/9gMdo4ioNbKntl7QDoZlXoVJMX/LIOkgBQJnahoQssKUQLA/l9/1t9KmlXJUEmLEZtvkpYeup0XAEMkA2Lrb6wGWv69zv6vt1DFLlehSFlxuxsZc/M/FPlfWFYrgD784dJe84ME1sfAw4yjOaa1LaDEA2rfGjT1cAEdj2l4IHKL7IK9Rz8TAcWAKAoSQY48QUChZhugaTMGaSiTgRQIKDRWN0HJ0dJVfDIMixAWzh+Qwo9KP2BRWLXWEYQyBAIZQL4ht2c5e3Am9sWLcoj7Yh8w110fRijDJBApoIkHW+dMAXBYu2Ty9/9rpHOG5nbo0PP7xGx8hHbFQm/5iGqc6L7T1qXeJMLyTXwQlQmqFUkEMZT3gXh1ITdeJPaB+B5EJKgmFABdtQ+otIRQ1K6amgHPwyeZIs1X0DMSvyF974377jicXk4vpacFmi8IQEMZgYqvohOoAmEfMaAeqN7JeEow+xlEvVE+hatuJJJFuGU5WS8Vrd+wSlRdViZi8m/RbiME7d44P9fgd0YKAgKMcNOu12zhHUI4j3AxiBQaQlyWDteX0opKuUbCkqKUb7rwis5enD9QkTDpEmIkFhDgmbq3m8hFIMDibtKyb7uSKlsZfKlgnM8QNMwbASGHxXlFCiEoSwALdnF6aCVPI44UBSHue2vfgd+NUQ4I0LS4hxIiu5iMoBsjToTEQCPxPADfazESIQ9xAkFEwOeVJMd9/j0iqcTpOrZpYPcwjq+/bfuTb6bjm1n1YNKD2Vb5pKR9RzH0oAe7hEdvlSW7ugbVtl6LCLwRBuNO0KDxA3re4QO3ysbRE4RsCeS/QrsbKVSIf5cz/NTgWIBzHJbVm1saJoa3lA3lZhZcSSebytlWGNumeirmNN2aJupg7afqukE4n7y3Gy/UNiD3+kfUcD9F22N8wGbp6cj/xKP1Au/22omQzba8Q96rsql65XKd2qbWwWD8G38/JnnyKA6ryjrm6tRWyfa1/9Q2t76SbNx1hyqfE3F9/UMe2lU7GxoTbt5e87iqtim8acM6xlrOi2cHB0aDk37wjkxyQ0vOxs5e3nH5VeyVU6vOxYAOf/U/Hd13P3smeDEMI7m//r8tw42qrFzzhXY7WIzOgK7X4lLp5rqozTsGes+fUcagurzHqzLMde5QHFCrM3KDIq0ej904szZwIfYn1ge3x3hDp2HOp4ID0fJ0zekjzU9q/7y7/Q4o7/XJDVPm7r65XmlEKT9c3TDa2so3VF2UhZXDlZb5ztkd/qBf/VNL1bXOtJaSWCfb9RrGKbNY7DIto++wcJQko+u4WtXyMzywiYl2StJoZHUyB9Vr9oaMfQMhsznUr6qI//d4VUlGR1lNBoHodMRguncQFQKvXum6VcBuq7lx8HU1s3IoNsb4gtOleyfsGSxduQLobdWrrb/lszWD0QkuHrWV7vn0yTY/HL9062N2DrnoOq9pV/Z0R8fprPxiMasIucorQ8XFxrzImKTSvQpC7M2Unx71LSwe9y1fmLyEx7eOXHJXPbrx+Zc5lcTB5PUb2wyBF9Ia+0rI/4oZEE2a9vWZVqFHr+ggKDRhgmNCFzqhA/wkA/BIQIWT8p2U2/7lEhFF9kmETAEuehHSoNkPNMp3kSZ6HaAZWTaao5FVkKtbpVCgWC3Nle8iLVOs8G9UDmO+iBBeWJ8kXpCPA8fFx8MrqZ9LUrc4nk9YwpCIsIgW3SKCnFgucQk+EWFSSq2UFBRAi5TlSvvrzt+kXzdTjypy/PZ7KRFROfG5yEdmkJs+KToF1wQjXDQqLsLPxQFd1CUlySsiXstQ36YvKUoWjWRkP96r8Uqxa+UQESKTp5XNMdFASJMsjRII6s+G9KOZgwAAAA==') format('woff2');}
+    .blk { animation: blk-drop 11s cubic-bezier(.22,1,.36,1) infinite both; }
+    .num { animation: num-in 11s ease-out infinite both; }
+    @keyframes blk-drop {
+      0% { opacity: 0; transform: translateY(-28px); }
+      6% { opacity: 1; transform: translateY(0); }
+      82% { opacity: 1; transform: translateY(0); }
+      88% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 0; transform: translateY(-28px); }
+    }
+    @keyframes num-in {
+      0% { opacity: 0; transform: translateY(-8px); }
+      6% { opacity: 1; transform: translateY(0); }
+      82% { opacity: 1; transform: translateY(0); }
+      88% { opacity: 0; transform: translateY(-4px); }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .blk, .num { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="629" height="355" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
+  <text x="30" y="42" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700"><tspan fill="#E1141A">$</tspan><tspan fill="#FBF3EC"> git stats</tspan></text>
+  <g>
+    <rect x="508" y="22" width="94" height="24" rx="6" fill="#1C0E10" stroke="#2E1A1C" stroke-width="1"/>
+    <text x="555" y="38" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" fill="#A98F8B">Sample data</text>
+  </g>
+  <line x1="30" y1="296" x2="600" y2="296" stroke="#2E1A1C" stroke-width="1"/>
+  <rect class="blk" x="42" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.10s"/>
+  <rect class="blk" x="59" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.12s"/>
+  <rect class="blk" x="76" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.13s"/>
+  <rect class="blk" x="42" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.15s"/>
+  <rect class="blk" x="59" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.17s"/>
+  <rect class="blk" x="76" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.18s"/>
+  <rect class="blk" x="42" y="244" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.21s"/>
+  <rect class="blk" x="59" y="244" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.23s"/>
+  <rect class="blk" x="76" y="244" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.24s"/>
+  <rect class="blk" x="42" y="227" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.27s"/>
+  <rect class="blk" x="59" y="227" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.28s"/>
+  <rect class="blk" x="76" y="227" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.30s"/>
+  <rect class="blk" x="42" y="210" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.32s"/>
+  <rect class="blk" x="59" y="210" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.34s"/>
+  <rect class="blk" x="76" y="210" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.35s"/>
+  <rect class="blk" x="42" y="193" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.38s"/>
+  <rect class="blk" x="59" y="193" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.39s"/>
+  <rect class="blk" x="76" y="193" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.41s"/>
+  <rect class="blk" x="42" y="176" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.43s"/>
+  <rect class="blk" x="59" y="176" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.45s"/>
+  <rect class="blk" x="76" y="176" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.46s"/>
+  <rect class="blk" x="42" y="159" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.48s"/>
+  <rect class="blk" x="59" y="159" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.50s"/>
+  <rect class="blk" x="76" y="159" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.52s"/>
+  <rect class="blk" x="42" y="142" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.54s"/>
+  <rect class="blk" x="59" y="142" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.56s"/>
+  <rect class="blk" x="76" y="142" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.57s"/>
+  <rect class="blk" x="42" y="125" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.59s"/>
+  <rect class="blk" x="59" y="125" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.61s"/>
+  <rect class="blk" x="76" y="125" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.63s"/>
+  <text class="num" x="66.0" y="111" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#FBF3EC" style="animation-delay:0.80s">318</text>
+  <text x="66.0" y="318" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" fill="#A98F8B">COMMITS</text>
+  <rect class="blk" x="166.5" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.26s"/>
+  <rect class="blk" x="183.5" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.28s"/>
+  <rect class="blk" x="200.5" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.29s"/>
+  <rect class="blk" x="166.5" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.32s"/>
+  <rect class="blk" x="183.5" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.33s"/>
+  <rect class="blk" x="200.5" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.34s"/>
+  <rect class="blk" x="166.5" y="244" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.37s"/>
+  <rect class="blk" x="183.5" y="244" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.39s"/>
+  <rect class="blk" x="200.5" y="244" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.40s"/>
+  <rect class="blk" x="166.5" y="227" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.43s"/>
+  <rect class="blk" x="183.5" y="227" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.44s"/>
+  <rect class="blk" x="200.5" y="227" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.46s"/>
+  <rect class="blk" x="166.5" y="210" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.48s"/>
+  <rect class="blk" x="183.5" y="210" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.49s"/>
+  <rect class="blk" x="200.5" y="210" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.51s"/>
+  <text class="num" x="190.5" y="196" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#FBF3EC" style="animation-delay:0.69s">14</text>
+  <text x="190.5" y="318" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" fill="#A98F8B">PRS</text>
+  <rect class="blk" x="291" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.42s"/>
+  <rect class="blk" x="308" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.44s"/>
+  <rect class="blk" x="325" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.45s"/>
+  <rect class="blk" x="291" y="261" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.48s"/>
+  <rect class="blk" x="308" y="261" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.49s"/>
+  <rect class="blk" x="325" y="261" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.51s"/>
+  <rect class="blk" x="291" y="244" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.53s"/>
+  <rect class="blk" x="308" y="244" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.55s"/>
+  <rect class="blk" x="325" y="244" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.56s"/>
+  <rect class="blk" x="291" y="227" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.59s"/>
+  <rect class="blk" x="308" y="227" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.60s"/>
+  <rect class="blk" x="325" y="227" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.62s"/>
+  <text class="num" x="315.0" y="213" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#FBF3EC" style="animation-delay:0.79s">9</text>
+  <text x="315.0" y="318" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" fill="#A98F8B">ISSUES</text>
+  <rect class="blk" x="415.5" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.58s"/>
+  <rect class="blk" x="432.5" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.59s"/>
+  <rect class="blk" x="449.5" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.61s"/>
+  <rect class="blk" x="415.5" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.64s"/>
+  <rect class="blk" x="432.5" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.65s"/>
+  <rect class="blk" x="449.5" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.67s"/>
+  <rect class="blk" x="415.5" y="244" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.69s"/>
+  <rect class="blk" x="432.5" y="244" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.70s"/>
+  <rect class="blk" x="449.5" y="244" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.72s"/>
+  <rect class="blk" x="415.5" y="227" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.74s"/>
+  <rect class="blk" x="432.5" y="227" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.76s"/>
+  <rect class="blk" x="449.5" y="227" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.78s"/>
+  <rect class="blk" x="415.5" y="210" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.80s"/>
+  <rect class="blk" x="432.5" y="210" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.81s"/>
+  <rect class="blk" x="449.5" y="210" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.83s"/>
+  <rect class="blk" x="415.5" y="193" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.85s"/>
+  <rect class="blk" x="432.5" y="193" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.87s"/>
+  <rect class="blk" x="449.5" y="193" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.89s"/>
+  <rect class="blk" x="415.5" y="176" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.91s"/>
+  <rect class="blk" x="432.5" y="176" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.92s"/>
+  <rect class="blk" x="449.5" y="176" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.94s"/>
+  <text class="num" x="439.5" y="162" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#FBF3EC" style="animation-delay:1.11s">42</text>
+  <text x="439.5" y="318" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" fill="#A98F8B">STARS</text>
+  <rect class="blk" x="540" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.74s"/>
+  <rect class="blk" x="557" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.76s"/>
+  <rect class="blk" x="574" y="278" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.77s"/>
+  <rect class="blk" x="540" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.80s"/>
+  <rect class="blk" x="557" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.81s"/>
+  <rect class="blk" x="574" y="261" width="14" height="14" rx="2.5" fill="#5A0D12" style="animation-delay:0.83s"/>
+  <rect class="blk" x="540" y="244" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.85s"/>
+  <rect class="blk" x="557" y="244" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.86s"/>
+  <rect class="blk" x="574" y="244" width="14" height="14" rx="2.5" fill="#9A1218" style="animation-delay:0.88s"/>
+  <rect class="blk" x="540" y="227" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.91s"/>
+  <rect class="blk" x="557" y="227" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.92s"/>
+  <rect class="blk" x="574" y="227" width="14" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.94s"/>
+  <rect class="blk" x="540" y="210" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.96s"/>
+  <rect class="blk" x="557" y="210" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.97s"/>
+  <rect class="blk" x="574" y="210" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:0.99s"/>
+  <rect class="blk" x="540" y="193" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:1.02s"/>
+  <rect class="blk" x="557" y="193" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:1.03s"/>
+  <rect class="blk" x="574" y="193" width="14" height="14" rx="2.5" fill="#FF5A5E" style="animation-delay:1.05s"/>
+  <text class="num" x="564.0" y="179" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" fill="#FBF3EC" style="animation-delay:1.22s">24</text>
+  <text x="564.0" y="318" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12" fill="#A98F8B">REPOS</text>
+</svg>

@@ -1,0 +1,147 @@
+{
+  "username": "QuangHack-bit",
+  "headerName": "DO QUANG",
+  "role": "Robotics & Embodied AI Engineer building ROS 2 autonomous systems",
+  "location": "Ha Noi, Viet Nam",
+  "avatar": {
+    "file": "profile/avatar.jpg",
+    "crop": {
+      "left": 0.13,
+      "top": 0.12,
+      "width": 0.75,
+      "height": 0.75
+    },
+    "bgThreshold": 44,
+    "removeCircularBorder": true
+  },
+  "about": [
+    {
+      "message": "build: omni-drive X-Drive AMR on ROS 2 Jazzy & STM32",
+      "date": "today"
+    },
+    {
+      "message": "learn: VLN, embodied AI & real-time DDS perception",
+      "date": "this week"
+    },
+    {
+      "message": "ship: CodeCoach v2 Socratic AI tutor & MCP server",
+      "date": "last month"
+    },
+    {
+      "message": "init: joined GitHub & started Robotics at UTC",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "C", "icon": "c" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Java", "icon": "java" },
+    { "name": "ROS 2", "icon": "ros" },
+    { "name": "STM32", "icon": "stmicroelectronics" },
+    { "name": "OpenCV", "icon": "opencv" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Ubuntu", "icon": "ubuntu" },
+    { "name": "CMake", "icon": "cmake" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Bash", "icon": "gnubash" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "YOLOv8", "icon": "ultralytics" }
+  ],
+  "projects": [
+    {
+      "name": "CodeCoach",
+      "url": "https://github.com/QuangHack-bit/CodeCoach",
+      "description": "Strict Senior Socratic coding tutor with MCP server and multi-IDE rule compiler.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["MCP", "AI Tutor", "Multi-IDE"]
+    },
+    {
+      "name": "Amr_omni_ver_2",
+      "url": "https://github.com/QuangHack-bit/Amr_omni_ver_2",
+      "description": "Four-wheel X-Drive holonomic AMR workspace with bringup, hardware and ROS 2 nodes.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["ROS 2", "AMR", "X-Drive"]
+    },
+    {
+      "name": "amr_ros2_jazzy_ver_1-",
+      "url": "https://github.com/QuangHack-bit/amr_ros2_jazzy_ver_1-",
+      "description": "ROS 2 Jazzy autonomous mobile robot stack with URDF description and costmap converter.",
+      "language": "C++",
+      "languageColor": "#f34b7d",
+      "tags": ["ROS 2 Jazzy", "Nav2", "C++"]
+    },
+    {
+      "name": "Mo-phong-ARM-Rviz2.github.io",
+      "url": "https://github.com/QuangHack-bit/Mo-phong-ARM-Rviz2.github.io",
+      "description": "KUKA 6-DOF robotic arm motion planning and simulation guide with MoveIt 2 and RViz2.",
+      "language": "Markdown",
+      "languageColor": "#083fa1",
+      "tags": ["MoveIt 2", "RViz2", "KUKA"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/QuangHack-bit"
+    },
+    {
+      "label": "Portfolio",
+      "icon": "globe",
+      "url": "https://github.com/QuangHack-bit/QuangHack-bit.github.io"
+    },
+    {
+      "label": "Repos",
+      "icon": "repo",
+      "url": "https://github.com/QuangHack-bit?tab=repositories"
+    },
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:DoQuang8122006@gmail.com"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "tile": "#F4E7DF",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portrait": [
+        "#F1E2DD",
+        "#FAE0DA",
+        "#F7C6BF",
+        "#F3A59B",
+        "#F08A80",
+        "#E8504F",
+        "#E1141A",
+        "#9A0B10"
+      ]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "tile": "#1C0E10",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portrait": [
+        "#24100F",
+        "#3D0E10",
+        "#5A0D12",
+        "#7B1016",
+        "#9A1218",
+        "#C21319",
+        "#E1141A",
+        "#FF5A5E"
+      ]
+    }
+  }
+}

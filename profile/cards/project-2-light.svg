@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="192" viewBox="0 0 630 192" role="img" aria-label="Project Amr_omni_ver_2: Four-wheel X-Drive holonomic AMR workspace with bringup, hardware and ROS 2 nodes.">
+  <style>
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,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') format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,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') format('woff2');}
+    .body { animation: proj-in 13s cubic-bezier(.22,1,.36,1) infinite both; }
+    .pip { transform-box: fill-box; transform-origin: center; animation: pip-pop 13s cubic-bezier(.22,1,.36,1) infinite both; }
+    @keyframes proj-in {
+      0% { opacity: 0; transform: translateY(8px); }
+      6% { opacity: 1; transform: translateY(0); }
+      83% { opacity: 1; transform: translateY(0); }
+      89% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 0; transform: translateY(8px); }
+    }
+    @keyframes pip-pop {
+      0% { opacity: 0; transform: scale(0.3); }
+      6% { opacity: 1; transform: scale(1); }
+      83% { opacity: 1; transform: scale(1); }
+      89% { opacity: 0; transform: scale(0.3); }
+      100% { opacity: 0; transform: scale(0.3); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .body, .pip { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="629" height="191" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+  <g class="body" style="animation-delay:0.24s">
+    <rect x="28" y="28" width="11" height="11" rx="2.5" fill="#E1141A"/>
+    <text x="48" y="39" font-family="'JetBrains Mono',monospace" font-size="18" font-weight="700" fill="#1E0B0C">Amr_omni_ver_2</text>
+    <text x="28" y="74" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="#7A5E5A">Four-wheel X-Drive holonomic AMR workspace with</text>
+    <text x="28" y="96" font-family="'JetBrains Mono',monospace" font-size="13.5" fill="#7A5E5A">bringup, hardware and ROS 2 nodes.</text>
+    <g>
+        <rect x="28" y="124" width="63.0" height="24" rx="5" fill="#F4E7DF" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="59.5" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#7A5E5A">ROS 2</text>
+      </g>
+    <g>
+        <rect x="101" y="124" width="54.0" height="24" rx="5" fill="#F4E7DF" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="128.0" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#7A5E5A">AMR</text>
+      </g>
+    <g>
+        <rect x="165" y="124" width="79.4" height="24" rx="5" fill="#F4E7DF" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="204.7" y="140" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#7A5E5A">X-Drive</text>
+      </g>
+    <circle cx="33" cy="168" r="4.5" fill="#3572A5"/>
+    <text x="46" y="172" font-family="'JetBrains Mono',monospace" font-size="12.5" fill="#7A5E5A">Python</text>
+    <path d="M593 171L601 163M601 163H595M601 163V169" fill="none" stroke="#7A5E5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect class="pip" x="554" y="27" width="8" height="8" rx="2" fill="#F7C6BF" style="animation-delay:0.26s"/>
+  <rect class="pip" x="566" y="27" width="8" height="8" rx="2" fill="#F08A80" style="animation-delay:0.32s"/>
+  <rect class="pip" x="578" y="27" width="8" height="8" rx="2" fill="#E1141A" style="animation-delay:0.38s"/>
+  <rect class="pip" x="590" y="27" width="8" height="8" rx="2" fill="#9A0B10" style="animation-delay:0.44s"/>
+</svg>

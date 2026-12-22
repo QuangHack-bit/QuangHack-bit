@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="72" viewBox="0 0 1280 72" role="img" aria-label="Projects section heading">
+  <style>
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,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') format('woff2');}
+    .psq { transform-box: fill-box; transform-origin: center; animation: psq-pop 11s cubic-bezier(.22,1,.36,1) infinite both; }
+    @keyframes psq-pop {
+      0% { opacity: 0; transform: scale(0.35); }
+      6% { opacity: 1; transform: scale(1); }
+      82% { opacity: 1; transform: scale(1); }
+      88% { opacity: 0; transform: scale(0.35); }
+      100% { opacity: 0; transform: scale(0.35); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .psq { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="1279" height="71" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+  <text x="34" y="42" font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700"><tspan fill="#E1141A">$</tspan><tspan fill="#1E0B0C"> ls projects/</tspan></text>
+  <rect class="psq" x="856" y="30" width="11" height="11" rx="2.5" fill="#F08A80" style="animation-delay:0.08s"/>
+  <rect class="psq" x="871" y="30" width="11" height="11" rx="2.5" fill="#F7C6BF" style="animation-delay:0.13s"/>
+  <rect class="psq" x="886" y="30" width="11" height="11" rx="2.5" fill="#9A0B10" style="animation-delay:0.17s"/>
+  <rect class="psq" x="901" y="30" width="11" height="11" rx="2.5" fill="#F08A80" style="animation-delay:0.22s"/>
+  <rect class="psq" x="916" y="30" width="11" height="11" rx="2.5" fill="#F08A80" style="animation-delay:0.26s"/>
+  <rect class="psq" x="931" y="30" width="11" height="11" rx="2.5" fill="#9A0B10" style="animation-delay:0.30s"/>
+  <rect class="psq" x="946" y="30" width="11" height="11" rx="2.5" fill="#F7C6BF" style="animation-delay:0.35s"/>
+  <rect class="psq" x="961" y="30" width="11" height="11" rx="2.5" fill="#F7C6BF" style="animation-delay:0.40s"/>
+  <rect class="psq" x="976" y="30" width="11" height="11" rx="2.5" fill="#E1141A" style="animation-delay:0.44s"/>
+  <rect class="psq" x="991" y="30" width="11" height="11" rx="2.5" fill="#F08A80" style="animation-delay:0.48s"/>
+  <rect class="psq" x="1006" y="30" width="11" height="11" rx="2.5" fill="#E1141A" style="animation-delay:0.53s"/>
+  <rect class="psq" x="1021" y="30" width="11" height="11" rx="2.5" fill="#F7C6BF" style="animation-delay:0.57s"/>
+  <rect class="psq" x="1036" y="30" width="11" height="11" rx="2.5" fill="#9A0B10" style="animation-delay:0.62s"/>
+  <rect class="psq" x="1051" y="30" width="11" height="11" rx="2.5" fill="#F08A80" style="animation-delay:0.66s"/>
+  <rect class="psq" x="1066" y="30" width="11" height="11" rx="2.5" fill="#9A0B10" style="animation-delay:0.71s"/>
+  <rect class="psq" x="1081" y="30" width="11" height="11" rx="2.5" fill="#F08A80" style="animation-delay:0.75s"/>
+  <rect class="psq" x="1096" y="30" width="11" height="11" rx="2.5" fill="#F08A80" style="animation-delay:0.80s"/>
+  <rect class="psq" x="1111" y="30" width="11" height="11" rx="2.5" fill="#9A0B10" style="animation-delay:0.84s"/>
+  <rect class="psq" x="1126" y="30" width="11" height="11" rx="2.5" fill="#E1141A" style="animation-delay:0.89s"/>
+  <rect class="psq" x="1141" y="30" width="11" height="11" rx="2.5" fill="#9A0B10" style="animation-delay:0.93s"/>
+  <rect class="psq" x="1156" y="30" width="11" height="11" rx="2.5" fill="#9A0B10" style="animation-delay:0.98s"/>
+  <rect class="psq" x="1171" y="30" width="11" height="11" rx="2.5" fill="#9A0B10" style="animation-delay:1.02s"/>
+  <rect class="psq" x="1186" y="30" width="11" height="11" rx="2.5" fill="#F7C6BF" style="animation-delay:1.07s"/>
+  <rect class="psq" x="1201" y="30" width="11" height="11" rx="2.5" fill="#9A0B10" style="animation-delay:1.11s"/>
+  <rect class="psq" x="1216" y="30" width="11" height="11" rx="2.5" fill="#F7C6BF" style="animation-delay:1.16s"/>
+  <rect class="psq" x="1231" y="30" width="11" height="11" rx="2.5" fill="#F7C6BF" style="animation-delay:1.21s"/>
+</svg>
