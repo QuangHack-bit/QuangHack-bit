@@ -34,11 +34,11 @@
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/stats-dark.svg?v=a4e9452"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/stats-light.svg?v=fa0b13d"><img alt="GitHub statistics of QuangHack-bit" src="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/stats-dark.svg?v=a4e9452" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/languages-dark.svg?v=7d14b30"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/languages-light.svg?v=0535b0c"><img alt="Top programming languages of QuangHack-bit" src="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/languages-dark.svg?v=7d14b30" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/languages-dark.svg?v=9ec446b"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/languages-light.svg?v=089b99c"><img alt="Top programming languages of QuangHack-bit" src="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/languages-dark.svg?v=9ec446b" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-dark.svg?v=50a3b98"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-light.svg?v=a2eb04f"><img alt="GitHub contribution calendar and streak of QuangHack-bit" src="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-dark.svg?v=50a3b98" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-dark.svg?v=c24604f"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-light.svg?v=7c8f2f0"><img alt="GitHub contribution calendar and streak of QuangHack-bit" src="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-dark.svg?v=c24604f" width="100%"></picture>
 </p>
 
 <p align="center">
