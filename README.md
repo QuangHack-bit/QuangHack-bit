@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-dark.svg?v=c24604f"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-light.svg?v=7c8f2f0"><img alt="GitHub contribution calendar and streak of QuangHack-bit" src="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-dark.svg?v=c24604f" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-dark.svg?v=7793b08"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-light.svg?v=70d9da0"><img alt="GitHub contribution calendar and streak of QuangHack-bit" src="https://raw.githubusercontent.com/QuangHack-bit/QuangHack-bit/main/profile/cards/streak-dark.svg?v=7793b08" width="100%"></picture>
 </p>
 
 <p align="center">
